@@ -18,10 +18,9 @@ The public experience is available in Russian and English. Technical documentati
 | Browser game | [neurodora.com/game](https://neurodora.com/game/) | Canvas 2D, DOM overlays, Web Audio |
 | Article library | [neurodora.com/articles](https://neurodora.com/articles/) | Generated static HTML, JSON index, WebP media |
 | English | [neurodora.com/en/](https://neurodora.com/en/) | Complete English site, articles, game and lyrics translations; native RU/EN navigation |
-| AI atelier | [neurodora.com/atelier/](https://neurodora.com/atelier/) | Static illustrated catalogue; protected contact endpoint |
 | Song lyrics | [neurodora.com/music/nado-tolko-podozhdat/](https://neurodora.com/music/nado-tolko-podozhdat/) | Three complete author-provided song pages |
 | Community | [Telegram](https://t.me/neurodora) | Project updates and feedback |
-| Music/video | [YouTube](https://www.youtube.com/@neurodora) | Public releases |
+| Music/video | [YouTube @cute-rock](https://www.youtube.com/@cute-rock) | Public releases |
 
 ## Why this repository exists
 
@@ -223,6 +222,8 @@ The book's inner page edges share one spine profile and consistent shading. Duri
 The original first screen retains its copy, character artwork and composition, apart from the requested removal of its trailing heart; its three social buttons share the same paper treatment and labels as the closing section. A separate Telegram section contains five direct function links, without explanatory paragraphs. The character article at `/articles/kak-ustroena-neirodora/` and its English counterpart contains the six original visual sections: universe ribbon, creative process, RPG profile, identity diagram, music introduction and manifesto. These blocks were relocated rather than rewritten as prose.
 
 The music section shows only the five Neurodora songs. `music/tracks.json` records their checked YouTube links, thumbnails and durations. Reinterpretations, Shorts and unlisted entries are excluded from the site catalogue. Existing lyrics remain unchanged.
+
+Since 2026-12-09 Neurodora is presented as a separate brand: the main site does not link to the Atelier, Monogatari or other projects of the maintainer, and the sitemap leaves them out. The old YouTube channel @neurodora and its track videos are no longer linked. The YouTube buttons point to [@cute-rock](https://www.youtube.com/@cute-rock); track cards open the lyric pages where they exist and the channel otherwise. `music/tracks.json` keeps titles, durations, dates and local covers only.
 
 Interface icons use local SVG paths, including game controls and Atelier links. Do not restore Unicode hearts, play symbols or stars as UI graphics: iOS can render them with its emoji font. Lucide provenance is in `ui/icons/refresh-sources.json` and the license beside it.
 

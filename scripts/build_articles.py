@@ -46,7 +46,7 @@ def site_footer() -> str:
         </nav>
         <div class="site-legal-footer__social">
           <a href="https://t.me/neurodora" target="_blank" rel="noopener noreferrer">TELEGRAM {svg_icon("arrow-up-right")}</a>
-          <a href="https://www.youtube.com/@neurodora" target="_blank" rel="noopener noreferrer">YOUTUBE {svg_icon("arrow-up-right")}</a>
+          <a href="https://www.youtube.com/@cute-rock" target="_blank" rel="noopener noreferrer">YOUTUBE {svg_icon("arrow-up-right")}</a>
         </div>
       </div>
       <div class="site-legal-footer__bottom"><span>© 2026 НЕЙРОДОРА</span><span>NEURODORA.COM</span></div>
@@ -477,7 +477,7 @@ def article_index(records: list[dict]) -> str:
       </section>
 
       <section class="library-cta">
-        <span aria-hidden="true">{svg_icon("music")}</span><div><h2>ТЕПЕРЬ МОЖНО<br />СДЕЛАТЬ ПОГРОМЧЕ.</h2></div><a href="https://www.youtube.com/@neurodora" target="_blank" rel="noopener noreferrer">СЛУШАТЬ НЕЙРОДОРУ {svg_icon("arrow-up-right")}</a>
+        <span aria-hidden="true">{svg_icon("music")}</span><div><h2>ТЕПЕРЬ МОЖНО<br />СДЕЛАТЬ ПОГРОМЧЕ.</h2></div><a href="https://www.youtube.com/@cute-rock" target="_blank" rel="noopener noreferrer">СЛУШАТЬ НЕЙРОДОРУ {svg_icon("arrow-up-right")}</a>
       </section>
     </main>
     {site_footer()}
