@@ -1,0 +1,26 @@
+/* Doodles drawn in real pen ink (geometry comes from ui/sketch.js).
+   Once drawn they stay still, like ink on paper. */
+.sk { overflow: visible; }
+.sk .sk-src { display: none; }
+.sk .ink { fill: currentColor; stroke: none; fill-opacity: .9; mix-blend-mode: multiply; }
+.sk .ink-faint { fill-opacity: .5; }
+.sk .ink-again { fill-opacity: .45; }
+.sk .sk-hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.on-dark .sk .ink, .reading-section .sk .ink { mix-blend-mode: normal; fill-opacity: .95; }
+.sk-gone { opacity: 0 !important; scale: .8; transition: opacity .22s ease, scale .22s ease; pointer-events: none; }
+.hero .doodle, .copy-doodle, .follow-star, .reading-doodle { -webkit-tap-highlight-color: transparent; }
+
+/* The page draws itself: a quick pen outline, then the block is coloured in. */
+.sk-hide { clip-path: inset(0 100% 0 0); }
+.sk-hide.sk-in { clip-path: inset(0 0 0 0); transition: clip-path .75s cubic-bezier(.6,.05,.3,1); }
+.sk-frames { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 30; pointer-events: none; }
+.sk-frame { position: absolute; overflow: visible; pointer-events: none; }
+.sk-frame path { fill: none; stroke: #202120; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.sk-frame.on-dark path { stroke: #f4ede0; opacity: .85; }
+.sk-frame.is-drawing path { stroke-dashoffset: 0 !important; transition: stroke-dashoffset .7s cubic-bezier(.6,.1,.3,1); }
+.sk-frame.is-done { opacity: 0; transition: opacity .55s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .sk-hide { clip-path: none !important; }
+  .sk-frames { display: none; }
+}
+@media print { .sk-hide { clip-path: none !important; } }

@@ -1,0 +1,13 @@
+/* Header layout for the brand, navigation and Telegram link.
+   Moved here from the retired Atelier entry button stylesheet. */
+.site-header{grid-template-columns:260px minmax(0,1fr) auto}
+.baseline-header-links{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.baseline-header-links .header-telegram{flex:none}
+@media(max-width:1180px){.site-header{grid-template-columns:210px minmax(0,1fr) auto}.baseline-header-links{gap:11px}}
+@media(min-width:881px) and (max-width:960px){.site-header nav{gap:10px}}
+@media(max-width:880px){.site-header{grid-template-columns:minmax(0,1fr) auto;gap:16px}.baseline-header-links{gap:12px}}
+@media(max-width:480px){
+ .site-header{padding-inline:12px;gap:7px}.site-header .brand{font-size:clamp(25px,6.7vw,30px);letter-spacing:-2.2px}
+ .baseline-header-links{gap:7px}.baseline-header-links .header-telegram{width:35px}.baseline-header-links .header-telegram svg{width:23px;height:23px}
+ .nf-header{gap:14px}.nf-header .brand{font-size:27px}
+}

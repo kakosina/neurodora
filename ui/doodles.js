@@ -13,7 +13,12 @@
     twins: '<path d="m23 8 4 14 14 3-14 5-4 16-4-16-13-5 13-3Zm27 30 2 8 8 2-8 3-2 9-3-9-7-3 7-2Z"/>',
     loop: '<path class="nd-bold" d="M7 41c15-26 25-30 26-18 1 11-20 28-20 17 0-12 35-24 37-14 1 7-10 17-8 9 1-5 8-10 15-10"/>'
   };
-  const palette = ['#ee5e66','#43b4c3','#f3aa28','#202120'];
+  // Pen colours: red pen, teal gel pen, yellow felt-tip, blue ballpoint.
+  const palette = ['#d63d4f','#1f93a6','#e39a1c','#3155b5'];
+  // Chalky gel pens for the black torn-out page.
+  const chalk = ['#ff8d98','#7fd8e2','#ffd36b','#f4ede0'];
+  const darkBoxes = () => [...document.querySelectorAll('.reading-section')].map(el=>box(el.getBoundingClientRect()));
+  const onDark = (x,y,boxes=darkBoxes()) => boxes.some(b=>x>b.left&&x<b.right&&y>b.top+50&&y<b.bottom-10);
   const motifs = Object.keys(shapes);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const main = document.querySelector('main');
@@ -21,6 +26,15 @@
   const layer = document.createElement('div');
   layer.className = 'nd-doodles'; layer.setAttribute('aria-hidden','true');
   document.body.appendChild(layer);
+  // A slight wobble so the strokes read as ink on paper, not vector art.
+  if (!document.getElementById('nd-pen')) {
+    const defs = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    defs.setAttribute('aria-hidden','true'); defs.setAttribute('width','0'); defs.setAttribute('height','0');
+    defs.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+    defs.innerHTML='<filter id="nd-pen" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(defs);
+  }
+  let lastWidth = 0;
   let nodes = [], obstacles = [], raf = 0, timer = 0, impulseTimer = 0, destroyed = false, frames = 0, layouts = 0;
   let pointer = null, lastTime = 0;
   const disposers = [];
@@ -87,13 +101,13 @@
     }
     return out;
   }
-  function createNode(motif,color,size,turn,zone) {
+  function createNode(motif,color,size,turn,zone,dark=false,grown=false) {
     const el=document.createElement('span');
-    el.className='nd-doodle'; el.dataset.motif=motif; el.dataset.zone=zone;
+    el.className='nd-doodle'+(dark?' on-dark':'')+(grown?' is-grown':''); el.dataset.motif=motif; el.dataset.zone=zone;
     el.style.cssText=`width:${size}px;height:${size}px;--nd-color:${color}`;
     el.innerHTML=`<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${shapes[motif]}</svg>`;
     layer.appendChild(el);
-    return {el,size,turn,x:0,y:0,dx:0,dy:0,rot:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0};
+    return {el,size,turn,motif,color,dark,grown,x:0,y:0,dx:0,dy:0,rot:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0};
   }
   function render(n) {
     n.el.style.transform=`translate3d(${n.dx.toFixed(2)}px,${n.dy.toFixed(2)}px,0) rotate(${(n.turn+n.rot).toFixed(2)}deg)`;
@@ -104,10 +118,11 @@
   }
   function layout() {
     if(destroyed) return;
-    stop(true); pointer=null; layer.replaceChildren(); nodes=[]; layouts++;
+    const keep=nodes.filter(n=>n.grown&&n.anchor.isConnected).map(n=>({motif:n.motif,color:n.color,size:n.size,turn:n.turn,anchor:n.anchor,fx:n.x/Math.max(1,lastWidth),oy:n.oy}));
+    stop(true); pointer=null; layer.replaceChildren(); nodes=[]; layouts++; lastWidth=document.documentElement.clientWidth;
     const mobile=innerWidth<=700, width=document.documentElement.clientWidth;
     obstacles=protectedBoxes();
-    const used=[];
+    const used=[], darks=darkBoxes();
     const origin=box(layer.getBoundingClientRect());
     const chosen={about:['star','heart','rays','note'],tracks:['note','arrow','twins','loop'],articles:['heart','orbit','star'],future:['spark','arrow','rays'],follow:['heart','twins','note']};
     plans(mobile).forEach((plan,group)=>{
@@ -139,18 +154,108 @@
         let best=search();
         if(!best&&size>(mobile?44:57)){size=mobile?44:57;radius=size*.7+(mobile?7:10);best=search()}
         if(!best) continue; // Never place a drawing over content to meet a quota.
-        const n=createNode(motif,palette[plan.key==='articles'?[0,2,1][i]:(i+group)%palette.length],size,[-17,11,-7,19,-12][(i+group)%5],plan.key);
-        n.x=best.x;n.y=best.y;n.envelope=best.r;
+        const dark=onDark(best.x,best.y,darks), pens=dark?chalk:palette;
+        const n=createNode(motif,pens[plan.key==='articles'?[0,2,1][i]:(i+group)%pens.length],size,[-17,11,-7,19,-12][(i+group)%5],plan.key,dark);
+        n.x=best.x;n.y=best.y;n.envelope=best.r;n.anchor=plan.el;n.ox=best.x-b.left;n.oy=best.y-b.top;
         n.el.style.left=`${(best.x-size/2-origin.left).toFixed(2)}px`;
         n.el.style.top=`${(best.y-size/2-origin.top).toFixed(2)}px`;
         render(n);nodes.push(n);used.push(best.r);
       }
     });
+    // Drawings that grew while reading stay, unless the new width leaves no room.
+    for(const k of keep) {
+      const b=box(k.anchor.getBoundingClientRect()), x=k.fx*width, y=b.top+k.oy, r=rectAt(x,y,k.size*.7+(mobile?7:10));
+      if(x-(r.right-r.left)/2<2||x+(r.right-r.left)/2>width-2||obstacles.some(o=>intersects(r,o,5))||used.some(o=>intersects(r,o,12))) continue;
+      place(k.motif,k.size,k.turn,k.anchor,x,y,r,origin,true,used,k.color);
+    }
     layer.style.visibility='';
   }
-  function scheduleLayout() {
-    clearTimeout(timer);stop(true);layer.style.visibility='hidden';
-    if(!destroyed&&!document.hidden)timer=setTimeout(layout,120);
+  function place(motif,size,turn,anchor,x,y,r,origin,grown,used,color) {
+    const dark=onDark(x,y), pens=dark?chalk:palette;
+    const n=createNode(motif,color&&!dark?color:pens[Math.floor(Math.random()*pens.length)],size,turn,anchor.id||'page',dark,grown);
+    const b=box(anchor.getBoundingClientRect());
+    n.x=x;n.y=y;n.envelope=r;n.anchor=anchor;n.ox=x-b.left;n.oy=y-b.top;
+    n.el.style.left=`${(x-size/2-origin.left).toFixed(2)}px`;
+    n.el.style.top=`${(y-size/2-origin.top).toFixed(2)}px`;
+    render(n);nodes.push(n);used?.push(r);
+    return n;
+  }
+  /* ---------- the longer you stay, the more the margins fill up ---------- */
+  let growTimer=0, grownTotal=0;
+  const growCap=()=>innerWidth<=700?14:34;
+  function growSoon(first=false) {
+    clearTimeout(growTimer);
+    if(destroyed||reduce.matches) return;
+    growTimer=setTimeout(grow,first?3500:grownTotal<4?4500:5000+Math.random()*4000);
+  }
+  function grow() {
+    if(destroyed) return;
+    if(document.hidden||nodes.filter(n=>n.grown).length>=growCap()) return growSoon();
+    const mobile=innerWidth<=700, width=document.documentElement.clientWidth;
+    const size=Math.round(mobile?40+Math.random()*10:50+Math.random()*24), radius=size*.7+(mobile?7:10);
+    const header=document.querySelector('.site-header'), hb=header?.getBoundingClientRect();
+    const sticky=header&&/fixed|sticky/.test(getComputedStyle(header).position);
+    const mb=box(main.getBoundingClientRect());
+    const top=Math.max(mb.top,scrollY+(sticky?hb.bottom:0)+8)+radius, bottom=Math.min(mb.bottom,scrollY+innerHeight-8)-radius;
+    if(bottom<=top) return growSoon();
+    const blocked=protectedBoxes().filter(o=>o.bottom>top-radius-10&&o.top<bottom+radius+10);
+    const taken=nodes.map(n=>n.envelope);
+    const step=mobile?16:22, spots=[];
+    for(let y=top;y<=bottom;y+=step) for(let x=radius+4;x<=width-radius-4;x+=step) {
+      const r=rectAt(x,y,radius);
+      if(blocked.some(o=>intersects(r,o,6))||taken.some(o=>intersects(r,o,14))) continue;
+      spots.push({x,y,r});
+    }
+    if(!spots.length) return growSoon();
+    // Prefer the emptiest corner so the page fills evenly, with a little chance.
+    let best=null, bestScore=-1;
+    for(let i=0;i<Math.min(40,spots.length);i++) {
+      const c=spots[Math.floor(Math.random()*spots.length)];
+      const near=nodes.reduce((m,n)=>Math.min(m,Math.hypot(n.x-c.x,n.y-c.y)),1e9);
+      const score=Math.min(near,420)+Math.random()*60;
+      if(score>bestScore){bestScore=score;best=c}
+    }
+    const sections=[...main.querySelectorAll(':scope > section, :scope > div, :scope > article, section')];
+    const anchor=sections.find(el=>{const b=box(el.getBoundingClientRect());return best.y>=b.top&&best.y<=b.bottom})||main;
+    const motif=motifs[Math.floor(Math.random()*motifs.length)];
+    place(motif,size,Math.round(Math.random()*40-20),anchor,best.x,best.y,best.r,box(layer.getBoundingClientRect()),true);
+    grownTotal++;
+    growSoon();
+  }
+  /* ---------- tap a drawing and it is gone ---------- */
+  listen(layer,'click',e=>{
+    const el=e.target.closest?.('.nd-doodle');
+    const n=el&&nodes.find(m=>m.el===el);
+    if(!n) return;
+    nodes=nodes.filter(m=>m!==n);
+    el.classList.add('sk-gone');
+    setTimeout(()=>el.remove(),260);
+  });
+  // Drawings stay pinned to their section. Content that loads or grows later
+  // only moves them along with it; they are never hidden or re-shuffled.
+  let moveFrame=0;
+  function reposition() {
+    moveFrame=0;
+    if(destroyed||!nodes.length) return;
+    const origin=box(layer.getBoundingClientRect());
+    for(const n of nodes) {
+      if(!n.anchor.isConnected) continue;
+      const b=box(n.anchor.getBoundingClientRect());
+      const x=b.left+n.ox, y=b.top+n.oy;
+      if(Math.abs(x-n.x)<.5&&Math.abs(y-n.y)<.5) continue;
+      const r=n.envelope, half=(r.right-r.left)/2;
+      n.x=x;n.y=y;n.envelope=rectAt(x,y,half);
+      n.el.style.left=`${(x-n.size/2-origin.left).toFixed(2)}px`;
+      n.el.style.top=`${(y-n.size/2-origin.top).toFixed(2)}px`;
+    }
+  }
+  function scheduleReposition(){if(!moveFrame&&!destroyed)moveFrame=requestAnimationFrame(reposition)}
+  // A full re-plan only when the page width really changes (not when a phone
+  // toolbar changes the height) or once everything has loaded.
+  function scheduleLayout(force=false) {
+    if(destroyed||document.hidden) return;
+    if(!force&&nodes.length&&Math.abs(document.documentElement.clientWidth-lastWidth)<2){scheduleReposition();return}
+    clearTimeout(timer);timer=setTimeout(layout,150);
   }
   function tick(time) {
     raf=0;
@@ -169,54 +274,27 @@
     if(moving) raf=requestAnimationFrame(tick); else lastTime=0;
   }
   function wake(){if(!raf&&!destroyed&&!document.hidden&&!reduce.matches)raf=requestAnimationFrame(tick)}
-  function aim(x,y,push=false) {
-    if(reduce.matches||document.hidden||destroyed) return;
-    pointer={x,y};
-    let changed=false;
-    for(const n of nodes) {
-      const dx=x-n.x,dy=y-n.y,d=Math.hypot(dx,dy),reach=innerWidth<=700?115:190;
-      const strength=Math.max(0,1-d/reach);
-      const direction=push?-1:1;
-      const tx=direction*dx/reach*strength*22,ty=direction*dy/reach*strength*22;
-      const tr=direction*(dx/reach)*strength*27;
-      if(Math.abs(tx-n.tx)>.02||Math.abs(ty-n.ty)>.02||Math.abs(tr-n.tr)>.02)changed=true;
-      n.tx=tx;n.ty=ty;n.tr=tr;
-    }
-    if(changed)wake();
-  }
-  function relax() {pointer=null;nodes.forEach(n=>{n.tx=n.ty=n.tr=0});wake()}
-  function touch(e) {
-    if(e.pointerType==='mouse') return;
-    aim(e.pageX,e.pageY,true);clearTimeout(impulseTimer);impulseTimer=setTimeout(relax,210);
-  }
-  listen(document,'pointermove',e=>{if(e.pointerType==='mouse')aim(e.pageX,e.pageY)}, {passive:true});
-  listen(document,'pointerdown',touch,{passive:true});
-  listen(document,'pointerout',e=>{if(!e.relatedTarget)relax()},{passive:true});
-  listen(document,'focusin',e=>{
-    if(!e.target.matches('a,button,input,select,textarea'))return;
-    const r=e.target.getBoundingClientRect();aim(r.left+r.width/2+scrollX,r.top+r.height/2+scrollY);
-  });
-  listen(document,'focusout',relax);
-  listen(window,'scroll',()=>{if(pointer)relax()},{passive:true});
-  listen(window,'resize',scheduleLayout,{passive:true});
-  listen(document,'visibilitychange',()=>{if(document.hidden){clearTimeout(timer);clearTimeout(impulseTimer);pointer=null;stop(true)}else scheduleLayout()});
-  const motionChanged=()=>{stop(true);pointer=null;};
+  listen(window,'resize',()=>scheduleLayout(),{passive:true});
+  listen(document,'visibilitychange',()=>{if(document.hidden){clearTimeout(timer);clearTimeout(impulseTimer);pointer=null;stop(true)}else scheduleReposition()});
+  const motionChanged=()=>{stop(true);pointer=null;growSoon();};
   listen(reduce,'change',motionChanged);
-  listen(window,'pageshow',scheduleLayout);
+  listen(window,'pageshow',scheduleReposition);
+  if(document.readyState!=='complete')listen(window,'load',()=>scheduleLayout(true),{once:true});
   listen(window,'pagehide',()=>{stop(true);clearTimeout(timer);clearTimeout(impulseTimer)});
-  const observer=typeof ResizeObserver==='function'?new ResizeObserver(scheduleLayout):null;
+  const observer=typeof ResizeObserver==='function'?new ResizeObserver(scheduleReposition):null;
   observer?.observe(main);
   main.querySelectorAll('section,.release-grid,.reading-stack,.function-wall,.article-photo-card,.cr-layout,.crx-layout').forEach(el=>observer?.observe(el));
-  const mutationObserver=new MutationObserver(scheduleLayout);
+  const mutationObserver=new MutationObserver(scheduleReposition);
   mutationObserver.observe(main,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});
-  listen(main,'toggle',scheduleLayout,true);
-  main.querySelectorAll('img').forEach(img=>{if(!img.complete)listen(img,'load',scheduleLayout,{once:true})});
-  document.fonts?.ready.then(()=>{if(!destroyed)scheduleLayout()});
-  function destroy(){destroyed=true;stop();clearTimeout(timer);clearTimeout(impulseTimer);observer?.disconnect();mutationObserver.disconnect();disposers.forEach(fn=>fn());layer.remove();delete window.NeurodoraDoodles}
+  listen(main,'toggle',scheduleReposition,true);
+  main.querySelectorAll('img').forEach(img=>{if(!img.complete)listen(img,'load',scheduleReposition,{once:true})});
+  document.fonts?.ready.then(()=>{if(!destroyed)scheduleLayout(true)});
+  function destroy(){destroyed=true;stop();clearTimeout(timer);clearTimeout(growTimer);clearTimeout(impulseTimer);observer?.disconnect();mutationObserver.disconnect();disposers.forEach(fn=>fn());layer.remove();delete window.NeurodoraDoodles}
   window.NeurodoraDoodles={
-    refresh:scheduleLayout,destroy,
+    refresh:()=>scheduleLayout(true),destroy,
     inspect:()=>{const fresh=protectedBoxes();return {count:nodes.length,visible:layer.style.visibility!=='hidden',running:!!raf,frames,layouts,reducedMotion:reduce.matches,
       drawings:nodes.map(n=>({motif:n.el.dataset.motif,zone:n.el.dataset.zone,x:n.x,y:n.y,size:n.size,envelope:n.envelope,collisions:fresh.filter(o=>intersects(n.envelope,o,4)).length}))}}
   };
   layout();
+  growSoon(true);
 })();

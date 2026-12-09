@@ -1,0 +1,17 @@
+/* Neurodora breathes a little, so the hero never looks frozen. The independent
+   translate property keeps this clear of transforms set by baseline-hero.js. */
+.hero-character { animation: cozy-breathe 4.6s ease-in-out infinite; }
+@keyframes cozy-breathe { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+
+/* Cards lift like stickers picked up from the page; pictures stay still. */
+.release-card, .reading-card, .telegram-function { transition: rotate .2s ease, translate .2s ease, box-shadow .2s ease; }
+@media (hover: hover) {
+  .release-card:hover { rotate: -1deg; translate: 0 -5px; box-shadow: 8px 10px 0 #342b2026; }
+  .telegram-function:hover { rotate: -1.2deg; translate: 0 -3px; }
+  .telegram-function:nth-child(even):hover { rotate: 1.2deg; }
+  body[data-site-refresh] .reading-card:hover { translate: 0 -10px; rotate: 1.5deg; box-shadow: 10px 14px 0 rgba(61,45,34,.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-character { animation: none !important; }
+  .release-card, .reading-card, .telegram-function { transition: none !important; }
+}

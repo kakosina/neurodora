@@ -684,7 +684,6 @@ a:focus-visible {
 .reading-card-two { z-index: 2; right: 0; top: 30%; transform: rotate(5deg); }
 .reading-card-three { z-index: 4; left: 11%; bottom: 0; width: 59%; transform: rotate(-1deg); }
 .reading-card:hover { z-index: 7; box-shadow: 0 24px 50px rgba(0,0,0,.45); transform: rotate(0) translateY(-9px); }
-.reading-card:hover img { transform: scale(1.035); }
 .reading-doodle { position: absolute; z-index: 6; color: var(--gold); font: 400 74px/1 'Neucha', cursive; pointer-events: none; }
 .reading-doodle-star { right: 2%; top: 3%; transform: rotate(15deg); }
 .reading-doodle-note { left: -3%; bottom: 11%; color: var(--teal); transform: rotate(-11deg); }

@@ -35,7 +35,7 @@ body[data-site-refresh] .follow-section .social-row{margin-top:36px}
 .tracks-section .section-heading h2{font-size:clamp(64px,7.4vw,110px);line-height:.9}
 .reading-inner{padding-block:85px}
 .release-card a:focus-visible{outline:3px solid #d94052;outline-offset:5px}
-@media(hover:hover){.release-cover:hover img{transform:scale(1.035)}}
+
 @media(max-width:1100px){.release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-site-refresh] .reading-inner{grid-template-columns:minmax(0,1fr)}body[data-site-refresh] .reading-card b{font-size:24px}body[data-site-refresh] .reading-card{aspect-ratio:4/3}}
 @media(max-width:600px){
  .tracks-section{padding-block:50px 65px}.tracks-section .section-heading h2{font-size:clamp(58px,16vw,82px)}
@@ -50,3 +50,4 @@ body[data-site-refresh] .follow-section .social-row{margin-top:36px}
 }
 @media(max-width:440px){.release-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.release-cover img{transition:none}}
+.release-cover-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px 22px;text-align:center;font:800 clamp(20px,2.2vw,30px)/1.05 "Shantell Sans",cursive;color:#fffaf0;background:radial-gradient(circle at 20% 25%,#ff7a8f55 0 18%,transparent 19%),radial-gradient(circle at 82% 70%,#ffd36e44 0 14%,transparent 15%),linear-gradient(135deg,#2c2530,#4a2f3c);text-wrap:balance}
