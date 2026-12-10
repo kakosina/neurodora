@@ -1,5 +1,5 @@
 M PLUS Rounded 1c: Copyright The M+ FONTS Project Authors (https://github.com/coz-m/MPLUS_FONTS)
-Subset of weights 500 and 800, served from fonts.googleapis.com and stored here unmodified.
+Subset of weights 800 and 900, served from fonts.googleapis.com and stored here unmodified.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
