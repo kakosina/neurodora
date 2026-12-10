@@ -1,0 +1,97 @@
+/* Sticker album: rare gold doodles and the album they are collected into (ui/stickers.js). */
+
+/* A rare doodle in the margins: gold gel pen, a single glint once drawn. */
+.nd-doodle.is-rare { mix-blend-mode: normal; opacity: 1; pointer-events: auto; cursor: pointer; transition: translate .2s ease; -webkit-tap-highlight-color: transparent; }
+.nd-doodle.is-rare svg { pointer-events: none; }
+.nd-doodle.is-rare .sk .ink,
+.nd-sticker .sk .ink,
+.nd-sticker-fly .sk .ink { fill: url(#nd-gold); fill-opacity: 1; mix-blend-mode: normal; }
+.nd-doodle.is-rare .sk .ink-faint, .nd-sticker .sk .ink-faint { fill-opacity: .75; }
+.nd-doodle.is-rare .sk .ink-again, .nd-sticker .sk .ink-again { fill-opacity: .6; }
+.nd-doodle.is-rare .sk-drawn { animation: nd-glint 1.3s ease-out .1s 1 both; }
+@media (hover: hover) { .nd-doodle.is-rare:hover { translate: 0 -5px; } }
+@keyframes nd-glint {
+  0% { filter: none; }
+  35% { filter: brightness(1.35) drop-shadow(0 0 7px rgba(255, 214, 92, .9)); }
+  100% { filter: drop-shadow(0 0 2px rgba(255, 214, 92, .35)); }
+}
+.nd-sticker-fly { position: fixed; z-index: 1000; pointer-events: none; display: block; }
+.nd-sticker-fly svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px rgba(255, 214, 92, .8)); }
+.nd-sticker-fly .sk-src, .nd-sticker-fly .sk-hit { display: none; }
+
+/* The album button: a small notebook pinned to the corner of the page. */
+.nd-album-btn {
+  position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 4px; height: 54px; padding: 0 12px 0 6px;
+  color: #202120; background: #fffaf0; border: 2.5px solid #202120; border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px;
+  box-shadow: 3px 4px 0 #202120; font: 400 22px/1 'Neucha', 'Shantell Sans', cursive; cursor: pointer;
+  rotate: -2deg; transition: translate .18s ease, box-shadow .18s ease;
+}
+.nd-album-btn[hidden] { display: none; }
+.nd-album-btn svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.nd-album-btn .nd-gold-mark, .nd-album .nd-gold-mark { fill: url(#nd-gold); stroke: #8a5d06; stroke-width: 1; }
+.nd-album-btn:hover { translate: 0 -3px; box-shadow: 4px 7px 0 #202120; }
+.nd-album-btn:focus-visible { outline: 3px solid #3155b5; outline-offset: 3px; }
+.nd-album-btn.is-complete { background: #fff3c4; }
+.nd-album-btn.is-arriving { animation: nd-album-in .3s ease-out both; }
+.nd-album-btn.is-bump { animation: nd-album-bump .45s cubic-bezier(.3, 1.6, .5, 1) 1; }
+@keyframes nd-album-in { from { opacity: 0; translate: 0 20px; } }
+@keyframes nd-album-bump { 40% { scale: 1.16; rotate: 3deg; } }
+
+/* The album: a squared notebook page with tape. */
+.nd-album { max-width: min(560px, calc(100vw - 28px)); width: 100%; padding: 0; border: 0; background: none; overflow: visible; color: #202120; }
+.nd-album::backdrop { background: rgba(32, 33, 32, .55); }
+.nd-album-sheet {
+  position: relative; padding: 34px 30px 30px; text-align: center; rotate: -.8deg;
+  background-color: #fbf3e4;
+  background-image: linear-gradient(rgba(70, 130, 190, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 130, 190, .16) 1px, transparent 1px);
+  background-size: 24px 24px; border: 2.5px solid #202120; border-radius: 6px; box-shadow: 6px 8px 0 #202120;
+}
+.nd-album-sheet::before, .nd-album-sheet::after {
+  content: ''; position: absolute; top: -14px; width: 92px; height: 28px; background: rgba(255, 210, 107, .78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12); clip-path: polygon(3% 0, 97% 6%, 100% 100%, 0 94%);
+}
+.nd-album-sheet::before { left: 26px; rotate: -6deg; }
+.nd-album-sheet::after { right: 26px; rotate: 5deg; background: rgba(127, 216, 226, .72); }
+.nd-album h2:focus { outline: none; }
+.nd-album h2 { margin: 0; font: 400 clamp(30px, 6vw, 40px)/1.05 'Neucha', cursive; text-transform: uppercase; letter-spacing: .01em; }
+.nd-album-count { margin: 6px 0 22px; font: 700 20px/1 'Oswald', sans-serif; color: #d63d4f; }
+.nd-album-slots, [data-album-slots] { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 3vw, 22px); }
+.nd-slot { aspect-ratio: 1; display: grid; place-items: center; }
+.nd-slot-empty {
+  width: 86%; height: 86%; display: grid; place-items: center; border: 2.5px dashed rgba(32, 33, 32, .4); border-radius: 50% 46% 52% 48%;
+  font: 400 clamp(34px, 8vw, 48px)/1 'Neucha', cursive; color: rgba(32, 33, 32, .35);
+}
+/* A collected sticker: the gold drawing on a white die-cut sticker. */
+.nd-sticker {
+  display: block; width: 88%; height: 88%; padding: 13%; box-sizing: border-box; rotate: -4deg;
+  background: #fff; border-radius: 47% 53% 45% 55% / 52% 46% 54% 48%;
+  box-shadow: 0 0 0 1px rgba(32, 33, 32, .12), 1px 3px 0 rgba(32, 33, 32, .18), 2px 6px 10px rgba(32, 33, 32, .16);
+}
+.nd-slot:nth-child(2) .nd-sticker { rotate: 5deg; border-radius: 54% 46% 52% 48% / 46% 54% 47% 53%; }
+.nd-slot:nth-child(3) .nd-sticker { rotate: -2deg; border-radius: 50% 50% 46% 54% / 55% 47% 53% 45%; }
+.nd-sticker svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: #c9971c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nd-sticker .nd-faint { stroke-width: 1.5; opacity: .6; }
+.nd-sticker .nd-bold { stroke-width: 3; }
+.nd-album-secret {
+  display: inline-block; margin-top: 24px; padding: 14px 26px; color: #fff; text-decoration: none;
+  font: 700 22px/1 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  background: #d63d4f; border: 2.5px solid #202120; border-radius: 10px 14px 9px 12px; box-shadow: 3px 4px 0 #202120; rotate: 1deg;
+  transition: translate .18s ease, box-shadow .18s ease;
+}
+.nd-album-secret[hidden] { display: none; }
+.nd-album-secret:hover { translate: 0 -3px; box-shadow: 4px 7px 0 #202120; }
+.nd-album-secret:focus-visible, .nd-album-close:focus-visible { outline: 3px solid #3155b5; outline-offset: 3px; }
+.nd-album-close { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; padding: 8px; border: 0; background: none; cursor: pointer; color: #202120; }
+.nd-album-close svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.nd-album.is-complete .nd-album-sheet { box-shadow: 6px 8px 0 #202120, 0 0 0 6px rgba(255, 214, 92, .35); }
+
+@media (max-width: 700px) {
+  .nd-album-btn { height: 48px; font-size: 20px; padding-right: 10px; }
+  .nd-album-btn svg { width: 36px; height: 36px; }
+  .nd-album-sheet { padding: 30px 18px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-doodle.is-rare .sk-drawn, .nd-album-btn { animation: none !important; transition: none; }
+}
+@media print { .nd-album-btn, .nd-album { display: none !important; } }

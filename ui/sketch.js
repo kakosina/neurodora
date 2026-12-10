@@ -8,7 +8,8 @@
   const NS = 'http://www.w3.org/2000/svg';
   const DECOR = [
     '.nd-doodle svg', '.hero .doodle svg', '.copy-doodle svg', '.dossier i svg', '.telegram-flight', '.function-mark',
-    '.follow-star svg', '.follow-section h2 svg', '.baseline-game-spark', '.reading-doodle svg', '.baseline-song-header .ui-icon-music'
+    '.follow-star svg', '.follow-section h2 svg', '.baseline-game-spark', '.reading-doodle svg', '.baseline-song-header .ui-icon-music',
+    '.nd-album-btn svg', '.nd-sticker svg'
   ].join(',');
   // Doodles that sit on their own on the page can be tapped away.
   const LOOSE = '.nd-doodle, .hero .doodle, .copy-doodle, .follow-star, .reading-doodle';
@@ -99,7 +100,9 @@
     const loose = !!svg.closest(LOOSE);
     // A real pen line is about 2 px wide whatever size the doodle is drawn at.
     const px = (svg.getBoundingClientRect().width || 0) / (vb && vb.width ? vb.width : 24);
-    const maxW = px ? 2.5 / px : Infinity, minW = px ? 1.15 / px : 0;
+    // Rare gold doodles use a thicker gel pen; album stickers thicker still.
+    const gel = svg.closest('.nd-sticker') ? 1.7 : svg.closest('.is-rare') ? 1.3 : 1;
+    const maxW = px ? 2.5 * gel / px : Infinity, minW = px ? 1.15 * gel / px : 0;
     const strokes = [];
     for (const shape of svg.querySelectorAll('path,circle,ellipse,polygon,polyline,line,rect')) {
       const cs = getComputedStyle(shape);
@@ -189,9 +192,12 @@
     '.hero-title-wordmark', '.hero-lead', '.hero .social-button', '.hero-scene-photo', '.dossier',
     '.telegram-functions-heading h2', '.telegram-function', '.section-heading h2', '.yt-player', '.release-card',
     '.reading-copy h2', '.reading-cta', '.reading-card', '.baseline-game-poster', '.follow-section h2', '.follow-section .social-button',
-    '.library-hero h1', '.article-card', '.baseline-song-header', '.baseline-lyrics'
+    '.library-hero h1', '.article-card', '.baseline-song-header', '.baseline-lyrics',
+    // Articles: titles, photos, notes, drawn boxes, torn quotes and page turns.
+    '.cr-hero h1', '.crx-hero h1', '.cr-figure', '.crx-figure', '.cr-side', '.cr-note', '.crx-call', '.cr-card',
+    '.cr-example', '.cr-big', '.crx-big', '.cr-article h2', '.crx-article h2', '.article-pager-link'
   ].join(',');
-  const framed = el => !el.matches('h1,h2,.hero-lead,.hero-title-wordmark');
+  const framed = el => !el.matches('h1,h2,.hero-lead,.hero-title-wordmark,.cr-big,.crx-big');
   if (!reduce.matches && io) {
     const layer = document.createElement('div');
     layer.className = 'sk-frames'; layer.setAttribute('aria-hidden', 'true');
