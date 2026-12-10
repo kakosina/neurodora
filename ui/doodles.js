@@ -101,13 +101,16 @@
     }
     return out;
   }
+  // Rare gold drawings for the sticker album (ui/stickers.js) use "sticker-<id>".
+  const stickerOf=motif=>motif.startsWith('sticker-')?motif.slice(8):'';
   function createNode(motif,color,size,turn,zone,dark=false,grown=false) {
-    const el=document.createElement('span');
-    el.className='nd-doodle'+(dark?' on-dark':'')+(grown?' is-grown':''); el.dataset.motif=motif; el.dataset.zone=zone;
+    const el=document.createElement('span'), sticker=stickerOf(motif);
+    el.className='nd-doodle'+(dark?' on-dark':'')+(grown?' is-grown':'')+(sticker?' is-rare':''); el.dataset.motif=motif; el.dataset.zone=zone;
+    if(sticker) el.dataset.sticker=sticker;
     el.style.cssText=`width:${size}px;height:${size}px;--nd-color:${color}`;
-    el.innerHTML=`<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${shapes[motif]}</svg>`;
+    el.innerHTML=`<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${sticker?window.NeurodoraStickers.art(sticker):shapes[motif]}</svg>`;
     layer.appendChild(el);
-    return {el,size,turn,motif,color,dark,grown,x:0,y:0,dx:0,dy:0,rot:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0};
+    return {el,size,turn,motif,color,dark,grown,sticker,x:0,y:0,dx:0,dy:0,rot:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0};
   }
   function render(n) {
     n.el.style.transform=`translate3d(${n.dx.toFixed(2)}px,${n.dy.toFixed(2)}px,0) rotate(${(n.turn+n.rot).toFixed(2)}deg)`;
@@ -172,7 +175,7 @@
   }
   function place(motif,size,turn,anchor,x,y,r,origin,grown,used,color) {
     const dark=onDark(x,y), pens=dark?chalk:palette;
-    const n=createNode(motif,color&&!dark?color:pens[Math.floor(Math.random()*pens.length)],size,turn,anchor.id||'page',dark,grown);
+    const n=createNode(motif,stickerOf(motif)?'#c9971c':color&&!dark?color:pens[Math.floor(Math.random()*pens.length)],size,turn,anchor.id||'page',dark,grown);
     const b=box(anchor.getBoundingClientRect());
     n.x=x;n.y=y;n.envelope=r;n.anchor=anchor;n.ox=x-b.left;n.oy=y-b.top;
     n.el.style.left=`${(x-size/2-origin.left).toFixed(2)}px`;
@@ -192,7 +195,10 @@
     if(destroyed) return;
     if(document.hidden||nodes.filter(n=>n.grown).length>=growCap()) return growSoon();
     const mobile=innerWidth<=700, width=document.documentElement.clientWidth;
-    const size=Math.round(mobile?40+Math.random()*10:50+Math.random()*24), radius=size*.7+(mobile?7:10);
+    // Now and then a rare gold drawing grows instead, one at a time.
+    const S=window.NeurodoraStickers;
+    const rare=S&&grownTotal>=2&&!nodes.some(n=>n.sticker)&&Math.random()<S.chance?S.pick():'';
+    const size=Math.round(rare?(mobile?50+Math.random()*8:66+Math.random()*14):mobile?40+Math.random()*10:50+Math.random()*24), radius=size*.7+(mobile?7:10);
     const header=document.querySelector('.site-header'), hb=header?.getBoundingClientRect();
     const sticky=header&&/fixed|sticky/.test(getComputedStyle(header).position);
     const mb=box(main.getBoundingClientRect());
@@ -217,8 +223,8 @@
     }
     const sections=[...main.querySelectorAll(':scope > section, :scope > div, :scope > article, section')];
     const anchor=sections.find(el=>{const b=box(el.getBoundingClientRect());return best.y>=b.top&&best.y<=b.bottom})||main;
-    const motif=motifs[Math.floor(Math.random()*motifs.length)];
-    place(motif,size,Math.round(Math.random()*40-20),anchor,best.x,best.y,best.r,box(layer.getBoundingClientRect()),true);
+    const motif=rare?`sticker-${rare}`:motifs[Math.floor(Math.random()*motifs.length)];
+    place(motif,size,Math.round(Math.random()*(rare?24:40)-(rare?12:20)),anchor,best.x,best.y,best.r,box(layer.getBoundingClientRect()),true);
     grownTotal++;
     growSoon();
   }
@@ -228,6 +234,8 @@
     const n=el&&nodes.find(m=>m.el===el);
     if(!n) return;
     nodes=nodes.filter(m=>m!==n);
+    // A gold drawing flies into the sticker album instead of vanishing.
+    if(n.sticker&&window.NeurodoraStickers){window.NeurodoraStickers.collect(n.sticker,el);el.remove();return}
     el.classList.add('sk-gone');
     setTimeout(()=>el.remove(),260);
   });
