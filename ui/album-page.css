@@ -1,0 +1,39 @@
+/* The secret sticker-album page (/album/). Slots come from ui/stickers.js. */
+.album-main { max-width: 1080px; margin: 0 auto; padding: clamp(40px, 7vw, 90px) clamp(18px, 4vw, 40px) 110px; }
+.album-hero { max-width: 620px; margin: 0 auto; text-align: center; }
+.album-hero h1 { margin: 0; font: 400 clamp(46px, 9vw, 92px)/.95 'Neucha', cursive; text-transform: uppercase; color: #202120; }
+.album-count { margin: 10px 0 30px; font: 700 24px/1 'Oswald', sans-serif; color: #d63d4f; }
+.album-slots { max-width: 480px; margin: 0 auto; }
+.album-slots .nd-sticker { width: 92%; height: 92%; }
+.album-locked { margin: 34px auto 0; max-width: 34ch; font: 600 18px/1.55 'Manrope', sans-serif; color: #3a3a38; }
+.album-back {
+  display: inline-block; margin-top: 22px; padding: 12px 22px; color: #202120; text-decoration: none;
+  font: 700 19px/1 'Oswald', sans-serif; text-transform: uppercase; background: #fffaf0;
+  border: 2.5px solid #202120; border-radius: 10px 14px 9px 12px; box-shadow: 3px 4px 0 #202120; rotate: -1deg;
+  transition: translate .18s ease, box-shadow .18s ease;
+}
+.album-back:hover { translate: 0 -3px; box-shadow: 4px 7px 0 #202120; }
+[data-album-locked][hidden], .album-walls[hidden] { display: none; }
+
+.album-walls { margin-top: clamp(50px, 8vw, 90px); }
+.album-walls h2 { margin: 0 0 28px; text-align: center; font: 400 clamp(36px, 6vw, 58px)/1 'Neucha', cursive; text-transform: uppercase; color: #202120; }
+.album-wall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 3vw, 40px) clamp(16px, 2.6vw, 30px); align-items: start; }
+.album-wall-desktop { grid-column: span 2; }
+.album-wall-phone:nth-of-type(3) { grid-column: 2; }
+.album-wall {
+  display: block; padding: 10px 10px 12px; color: #202120; text-decoration: none; background: #fff;
+  border: 2px solid #202120; box-shadow: 3px 4px 0 #202120; rotate: -1.5deg; transition: translate .2s ease, rotate .2s ease, box-shadow .2s ease;
+}
+.album-wall:nth-child(2n) { rotate: 1.2deg; }
+.album-wall img { display: block; width: 100%; height: auto; border: 1px solid rgba(32, 33, 32, .15); }
+.album-wall span { display: block; margin-top: 10px; text-align: center; }
+.album-wall b { display: block; font: 400 24px/1.05 'Neucha', cursive; text-transform: uppercase; }
+.album-wall small { display: block; margin-top: 4px; font: 600 12px/1.2 'Manrope', sans-serif; color: #77736a; letter-spacing: .02em; }
+.album-wall:hover { translate: 0 -10px; rotate: 0deg; box-shadow: 5px 10px 0 #202120; }
+.album-wall:focus-visible, .album-back:focus-visible { outline: 3px solid #3155b5; outline-offset: 4px; }
+
+@media (max-width: 700px) {
+  .album-wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-wall-phone:nth-of-type(3) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .album-wall, .album-back { transition: none; } }
