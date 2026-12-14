@@ -24,6 +24,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
+html { overflow-x: clip; }
 body {
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
