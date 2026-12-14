@@ -1,21 +1,24 @@
-/* Gabriel DropOut games page, inspired by the first scene of season 1:
-   the Heaven academy hall with its stained-glass windows, where Gab is still a model angel.
-   Each game is an arched stained-glass window with a halo above it; season 2 is "the good news"
-   in a rose window. One screen, no scrolling on desktop. */
+/* Gabriel DropOut games page: three stained-glass windows in the Heaven academy hall (season 1, episode 1).
+   No captions: each window is the game itself. Logo in the arched tympanum, the game art as leaded glass,
+   a halo above, a gold seal on the sill. The newest game is the tall central window.
+   One screen on desktop; windows stack on phones. */
 @font-face { font-family: "GabRounded"; font-weight: 800; font-display: swap; src: url("/gabdro/fonts/rounded-800.woff2") format("woff2"); }
 @font-face { font-family: "GabRounded"; font-weight: 900; font-display: swap; src: url("/gabdro/fonts/rounded-900.woff2") format("woff2"); }
 
 :root {
-  --wall: #2a1622;
+  --wall: #24121d;
   --wood: #4b2a35;
-  --lead: #2a1420;
+  --wood-d: #2e1820;
+  --lead: #24111b;
   --gold: #e6b450;
   --gold-l: #ffe8a3;
   --cream: #fff3d6;
   --ink: #3a1d22;
-  --pad: clamp(16px, 4svh, 40px);
-  --w: min(31vw, calc((100svh - 2 * var(--pad) - 110px) / 1.16));
-  --r: min(19vw, 32svh);
+  --pad: clamp(14px, 3.4svh, 40px);
+  --foot: 104px;
+  /* central window width; side windows are 86% of it */
+  --wc: min(29vw, calc((100svh - 2 * var(--pad) - var(--foot)) / 1.56));
+  --w: calc(var(--wc) * .86);
   color-scheme: dark;
 }
 
@@ -23,28 +26,33 @@
 html, body { margin: 0; }
 body {
   min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--pad) clamp(14px, 3vw, 48px);
   background:
-    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 196, 120, .16), transparent 70%),
-    linear-gradient(180deg, #2f1826 0%, var(--wall) 60%, #1c0e17 100%);
+    radial-gradient(ellipse 80% 60% at 50% 42%, rgba(255, 190, 120, .13), transparent 70%),
+    radial-gradient(ellipse 120% 40% at 50% 112%, rgba(255, 170, 200, .12), transparent 70%),
+    linear-gradient(180deg, #2c1523 0%, var(--wall) 55%, #160a11 100%);
   color: var(--cream);
   font: 800 17px/1.45 GabRounded, "M PLUS Rounded 1c", "Arial Rounded MT Bold", system-ui, sans-serif;
   overflow-x: clip;
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* light falling through the windows, and a few feathers */
+/* sunlight falling through the windows, and a few feathers */
 .light { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .beam {
-  position: absolute; top: -20%; width: 22vw; height: 150%;
-  background: linear-gradient(180deg, rgba(255, 226, 160, .2), rgba(255, 226, 160, 0) 75%);
-  rotate: 18deg; filter: blur(6px);
+  position: absolute; top: -20%; width: 20vw; height: 150%;
+  background: linear-gradient(180deg, rgba(255, 226, 160, .16), rgba(255, 226, 160, 0) 72%);
+  rotate: 16deg; filter: blur(8px);
+  animation: breathe 9s ease-in-out infinite alternate;
 }
-.b1 { left: 6%; } .b2 { left: 38%; width: 18vw; opacity: .8; } .b3 { left: 70%; width: 14vw; opacity: .6; }
+.b1 { left: 10%; } .b2 { left: 40%; width: 24vw; animation-delay: -3s; } .b3 { left: 72%; animation-delay: -6s; }
+@keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
 .light b {
   position: absolute; top: -40px; width: 14px; height: 34px;
   background: linear-gradient(90deg, #fff 0 46%, #e9dcf0 46% 54%, #fff 54%);
   border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
-  opacity: .75; animation: fall 18s linear infinite;
+  opacity: .7; animation: fall 18s linear infinite;
 }
 .f1 { left: 22%; animation-delay: -4s !important; }
 .f2 { left: 61%; animation-duration: 23s !important; animation-delay: -13s !important; }
@@ -55,115 +63,204 @@ body {
   100% { translate: 10px 115vh; rotate: 30deg; }
 }
 
-/* layout */
+/* the three windows */
 .nave {
-  min-height: 100svh;
-  display: grid; grid-template-columns: auto auto auto;
-  justify-content: center; align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding: var(--pad) clamp(16px, 4vw, 56px);
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: clamp(22px, 4.2vw, 76px);
+}
+.win {
+  --s: var(--w);
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(var(--s) * .13);
+  color: inherit; text-decoration: none; outline: none;
+  transition: translate .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.win.main { --s: var(--wc); }
+
+/* coloured light thrown on the floor */
+.win::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(var(--s) * -.1);
+  width: 135%; height: calc(var(--s) * .16); translate: -50% 0;
+  background: linear-gradient(90deg, #f48fb1, #ffd166 30%, #80d4c8 55%, #b39ddb 80%, #90c8ff);
+  border-radius: 50%; filter: blur(22px); opacity: .22;
+  transition: opacity .25s;
 }
 
-/* arched window */
-.win { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--w) * .11); }
 .halo {
-  position: absolute; top: 0; left: 50%; translate: -50% 0;
-  width: calc(var(--w) * .42); height: calc(var(--w) * .085);
-  border: calc(var(--w) * .022) solid #ffd75e; border-radius: 50%;
-  box-shadow: 0 0 22px 6px rgba(255, 215, 94, .55), inset 0 0 10px 2px rgba(255, 215, 94, .6);
+  position: absolute; top: calc(var(--s) * .015); left: 50%; translate: -50% 0;
+  width: calc(var(--s) * .4); height: calc(var(--s) * .08);
+  border: calc(var(--s) * .02) solid #ffd75e; border-radius: 50%;
+  box-shadow: 0 0 22px 6px rgba(255, 215, 94, .5), inset 0 0 10px 2px rgba(255, 215, 94, .55);
+  animation: hover-halo 4.5s ease-in-out infinite;
 }
+.win:nth-child(2) .halo { animation-delay: -1.5s; }
+.win:nth-child(3) .halo { animation-delay: -3s; }
+@keyframes hover-halo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--s) * -.025)); } }
+
+/* wooden frame with a gold edge; the arch is a true semicircle */
 .frame {
-  width: var(--w);
-  border: calc(var(--w) * .028) solid var(--wood);
-  border-radius: 50% 50% 8px 8px / calc(var(--w) * .3) calc(var(--w) * .3) 8px 8px;
+  display: block; width: var(--s);
+  border: calc(var(--s) * .03) solid var(--wood);
+  border-radius: calc(var(--s) * .5) calc(var(--s) * .5) 6px 6px;
   overflow: hidden; background: var(--lead);
   box-shadow:
+    inset 0 0 0 2px var(--wood-d),
     0 0 0 3px var(--gold),
-    0 0 0 7px #1c0e17,
-    0 0 70px 10px rgba(255, 205, 120, .28);
+    0 0 0 7px #170a11,
+    0 0 60px 8px rgba(255, 205, 130, .24),
+    0 0 160px 30px rgba(255, 180, 200, .08);
+  transition: box-shadow .25s;
 }
-.glass {
-  position: relative; display: grid; place-items: center; margin: 0;
-  height: calc(var(--w) * .3);
+
+/* outer border of small coloured glass: a fan along the arch, little squares down the sides */
+.rim {
+  display: block; padding: calc(var(--s) * .04);
   background:
-    radial-gradient(ellipse 60% 85% at 50% 62%, rgba(255, 250, 230, .92), rgba(255, 250, 230, .55) 55%, rgba(255, 250, 230, 0) 100%),
-    url("/gabdro/img/glass.svg") center / calc(var(--w) * .42) auto;
-  border-bottom: calc(var(--w) * .022) solid var(--wood);
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--lead) 0 2.2deg, transparent 2.2deg 15deg) top / 100% calc(var(--s) * .44) no-repeat,
+    conic-gradient(from -90deg at 50% 100%, #f48fb1 0 15deg, #ffd166 0 30deg, #80d4c8 0 45deg, #b39ddb 0 60deg, #90c8ff 0 75deg, #ffb08a 0 90deg,
+      #f48fb1 0 105deg, #ffd166 0 120deg, #80d4c8 0 135deg, #b39ddb 0 150deg, #90c8ff 0 165deg, #ffb08a 0 180deg, transparent 0) top / 100% calc(var(--s) * .44) no-repeat,
+    repeating-linear-gradient(180deg, var(--lead) 0 3px, #ffb08a 3px 24px, var(--lead) 24px 27px, #90c8ff 27px 48px, var(--lead) 48px 51px,
+      #ffd166 51px 72px, var(--lead) 72px 75px, #f48fb1 75px 96px, var(--lead) 96px 99px, #80d4c8 99px 120px, var(--lead) 120px 123px, #b39ddb 123px 144px);
+  border-radius: inherit;
+}
+.pane {
+  position: relative; display: block; overflow: hidden;
+  border-radius: calc(var(--s) * .46) calc(var(--s) * .46) 2px 2px;
+  box-shadow: 0 0 0 3px var(--lead);
+  background: var(--lead);
+}
+
+/* tympanum: a sunburst of coloured glass behind the logo */
+.tymp {
+  position: relative; display: grid; place-items: end center;
+  height: calc(var(--s) * .4);
+  background:
+    radial-gradient(ellipse 58% 78% at 50% 100%, rgba(255, 252, 236, .97), rgba(255, 248, 225, .8) 46%, rgba(255, 248, 225, 0) 78%),
+    radial-gradient(circle at 50% 100%, transparent 0 calc(var(--s) * .3), var(--lead) 0 calc(var(--s) * .312), transparent 0),
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--lead) 0 1.3deg, transparent 1.3deg 12deg),
+    conic-gradient(from -90deg at 50% 100%, #b39ddb 0 12deg, #f48fb1 0 24deg, #ffd166 0 36deg, #90c8ff 0 48deg, #80d4c8 0 60deg, #ffb08a 0 72deg,
+      #f48fb1 0 84deg, #fff0c2 0 96deg, #f48fb1 0 108deg, #ffb08a 0 120deg, #80d4c8 0 132deg, #90c8ff 0 144deg, #ffd166 0 156deg, #f48fb1 0 168deg, #b39ddb 0 180deg, transparent 0);
+  border-bottom: calc(var(--s) * .022) solid var(--wood);
   line-height: 0;
 }
 .logo {
-  height: calc(var(--w) * .2); width: auto; max-width: 84%; margin-top: calc(var(--w) * .04);
-  filter: drop-shadow(0 2px 0 rgba(58, 29, 34, .35));
+  width: 88%; height: calc(var(--s) * .27); object-fit: contain;
+  margin-bottom: calc(var(--s) * .025);
+  filter: drop-shadow(0 2px 0 rgba(58, 29, 34, .3));
 }
-.win:nth-child(2) .logo { height: calc(var(--w) * .235); }
-.art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
 
-/* gold plaque buttons: a sign with pointed ends, engraved edge, glow */
-.plate { filter: drop-shadow(0 5px 0 #12080e) drop-shadow(0 0 16px rgba(255, 200, 90, .35)); }
-.win .plate { margin-top: calc(var(--w) * .06); width: 74%; }
+/* the game as leaded glass: art + coloured panes + lead lines + two iron saddle bars */
+.glass { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.art { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.12) contrast(1.04); transition: filter .25s, scale .6s ease; }
+.glass::before, .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.glass::before {
+  background: url("/gabdro/img/tint.svg") center / 100% 100%;
+  mix-blend-mode: soft-light;
+}
+.glass::after {
+  background:
+    linear-gradient(180deg, transparent calc(36% - var(--s) * .005), #1a0c13 0 calc(36% + var(--s) * .005), transparent 0),
+    linear-gradient(180deg, transparent calc(70% - var(--s) * .005), #1a0c13 0 calc(70% + var(--s) * .005), transparent 0),
+    radial-gradient(ellipse 70% 60% at 35% 25%, rgba(255, 255, 255, .16), transparent 70%),
+    url("/gabdro/img/leads.svg") center / 100% 100%;
+  opacity: .78;
+  box-shadow: inset 0 0 calc(var(--s) * .08) rgba(30, 10, 20, .55);
+}
+.win:nth-child(2) .glass::before, .win:nth-child(2) .glass::after { transform: scaleX(-1); }
+.win:nth-child(3) .glass::before { transform: scaleY(-1); }
+
+/* stone sill and the gold seal (play) */
+.sill {
+  position: relative; display: block;
+  width: calc(var(--s) * 1.14); height: calc(var(--s) * .065); margin-top: -1px;
+  background: linear-gradient(180deg, #7a4a52 0%, #5a323c 35%, #321a23 100%);
+  border-radius: 5px 5px 3px 3px;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 190, .28), 0 0 0 2px #1a0c12, 0 10px 22px rgba(0, 0, 0, .55);
+}
+.seal {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: calc(var(--s) * .15); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--gold-l), #f4cd6a 45%, #b67d22 100%);
+  box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 22px 4px rgba(255, 205, 100, .45);
+  transition: scale .2s, box-shadow .2s;
+}
+.seal::before {
+  content: ""; position: absolute; inset: 0; background: var(--ink);
+  clip-path: polygon(38% 27%, 76% 50%, 38% 73%);
+}
+
+/* a window you can step into */
+a.win:hover, a.win:focus-visible { translate: 0 calc(var(--s) * -.02); }
+a.win:hover .art, a.win:focus-visible .art { filter: saturate(1.25) contrast(1.05) brightness(1.1); scale: 1.03; }
+a.win:hover .frame, a.win:focus-visible .frame {
+  box-shadow:
+    inset 0 0 0 2px var(--wood-d),
+    0 0 0 3px var(--gold-l),
+    0 0 0 7px #170a11,
+    0 0 80px 16px rgba(255, 215, 140, .42),
+    0 0 200px 40px rgba(255, 180, 200, .14);
+}
+a.win:hover::after, a.win:focus-visible::after { opacity: .42; }
+a.win:hover .seal, a.win:focus-visible .seal { scale: 1.1; box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
+a.win:active { translate: 0 2px; }
+a.win:focus-visible .frame { outline: 3px solid #fff; outline-offset: 9px; }
+
+/* Kakosina Game Studio and the links */
+.studio {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-top: clamp(26px, 4.4svh, 46px);
+}
+.name {
+  display: flex; align-items: center; gap: 14px; margin: 0;
+  font-weight: 900; font-size: clamp(13px, min(1.15vw, 2svh), 16px); letter-spacing: .2em;
+  color: var(--gold-l); text-shadow: 0 0 14px rgba(255, 210, 120, .45), 0 2px 0 #12080e;
+}
+.name::before, .name::after {
+  content: ""; width: clamp(28px, 6vw, 90px); height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.name::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+.links { display: flex; gap: 12px; filter: drop-shadow(0 4px 0 #12080e) drop-shadow(0 0 14px rgba(255, 200, 90, .3)); }
 .plaque {
-  --tip: 18px;
-  display: block; padding: 3px; text-decoration: none;
+  --tip: 12px;
+  display: block; padding: 2px; text-decoration: none;
   background: #7a4a14;
   clip-path: polygon(var(--tip) 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, var(--tip) 100%, 0 50%);
   transition: transform .12s, filter .12s;
 }
 .plaque span {
-  display: block; text-align: center;
-  padding: clamp(10px, 1.6svh, 15px) calc(var(--tip) + 8px);
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px calc(var(--tip) + 10px);
   background: linear-gradient(180deg, var(--gold-l) 0%, #f4cd6a 45%, #c8902c 100%);
   clip-path: polygon(calc(var(--tip) - 1px) 0, calc(100% - var(--tip) + 1px) 0, 100% 50%, calc(100% - var(--tip) + 1px) 100%, calc(var(--tip) - 1px) 100%, 0 50%);
-  color: var(--ink); font-weight: 900; font-size: clamp(20px, min(2vw, 3.4svh), 30px); line-height: 1.1; letter-spacing: .04em;
+  color: var(--ink); font-weight: 900; font-size: clamp(13px, min(1.05vw, 1.9svh), 15px); line-height: 1.1; letter-spacing: .04em;
   text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
 }
+.plaque svg { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
 .plaque:hover { transform: translateY(-2px); filter: brightness(1.08); }
-.plaque:active { transform: translateY(3px); }
-.plaque:focus-visible { outline: none; filter: brightness(1.15) drop-shadow(0 0 0 #fff); }
-.plaque:focus-visible span { box-shadow: inset 0 0 0 3px #fff; }
+.plaque:active { transform: translateY(2px); }
+.plaque:focus-visible { outline: none; filter: brightness(1.15); }
+.plaque:focus-visible span { box-shadow: inset 0 0 0 2px #fff; }
 
-/* season 2: the good news in a rose window */
-.side { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.4svh, 22px); width: max(var(--r), 230px); text-align: center; }
-.rose {
-  position: relative; width: var(--r); aspect-ratio: 1; border-radius: 50%;
-  padding: calc(var(--r) * .13);
-  background:
-    radial-gradient(circle, transparent 0 63%, var(--lead) 63% 65.5%, transparent 65.5%),
-    repeating-conic-gradient(var(--lead) 0 1.6deg, transparent 1.6deg 30deg),
-    conic-gradient(#f48fb1 0 30deg, #ffd166 0 60deg, #80d4c8 0 90deg, #b39ddb 0 120deg, #90c8ff 0 150deg, #ffb08a 0 180deg,
-      #f48fb1 0 210deg, #ffd166 0 240deg, #80d4c8 0 270deg, #b39ddb 0 300deg, #90c8ff 0 330deg, #ffb08a 0 360deg);
-  box-shadow: 0 0 0 calc(var(--r) * .03) var(--wood), 0 0 0 calc(var(--r) * .03 + 3px) var(--gold), 0 0 70px 12px rgba(255, 205, 120, .3);
+/* tablets: still three in a row, page may scroll */
+@media (max-width: 1000px) {
+  :root { --wc: 30vw; }
+  .nave { gap: 3vw; }
 }
-.rose-in {
-  width: 100%; height: 100%; border-radius: 50%;
-  display: grid; place-content: center; gap: 2px;
-  background: radial-gradient(circle at 50% 40%, #fffaf0, var(--cream) 60%, #f6dfae);
-  border: 5px solid var(--lead);
-  color: var(--ink);
+/* phones: one window under another, the newest first */
+@media (max-width: 680px) {
+  :root { --wc: min(80vw, 400px); --w: var(--wc); }
+  body { justify-content: flex-start; padding-block: 28px; }
+  .nave { flex-direction: column; align-items: center; gap: 46px; }
+  .win.main { order: -1; }
+  .frame { box-shadow: inset 0 0 0 2px var(--wood-d), 0 0 0 2px var(--gold), 0 0 0 5px #170a11, 0 0 44px 6px rgba(255, 205, 130, .22); }
+  .studio { margin-top: 44px; }
+  .name { font-size: 13px; letter-spacing: .14em; }
+  .plaque span { font-size: 15px; padding-block: 9px; }
 }
-.rose-in p { margin: 0; font-size: clamp(12px, calc(var(--r) * .062), 17px); letter-spacing: .08em; color: #a0526a; }
-.rose-in h2 {
-  margin: 0; font-weight: 900; line-height: 1;
-  font-size: calc(var(--r) * .17);
-  color: #ffd166; -webkit-text-stroke: calc(var(--r) * .022) var(--ink); paint-order: stroke fill;
+@media (prefers-reduced-motion: reduce) {
+  .light b { animation: none; display: none; }
+  .beam, .halo { animation: none; }
+  .win, .art, .seal, .frame, .plaque { transition: none; }
 }
-.news { margin: 0; max-width: 30ch; font-size: clamp(15px, min(1.35vw, 2.4svh), 19px); color: #f7e6c4; }
-.links { display: flex; gap: 12px; width: 100%; }
-.links .plaque { flex: 1; --tip: 13px; }
-.plaque.small span { font-size: clamp(15px, min(1.2vw, 2.2svh), 18px); padding-block: 9px; }
-footer { font-size: 12px; opacity: .55; }
-
-/* tablets and phones: windows side by side, the good news below; scrolling allowed */
-@media (max-width: 900px) {
-  :root { --w: min(42vw, 52svh); --r: min(46vw, 260px); }
-  .nave { grid-template-columns: auto auto; }
-  .side { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  :root { --w: 43vw; --r: 62vw; }
-  .nave { gap: 26px 12px; padding-inline: 10px; }
-  .frame { box-shadow: 0 0 0 2px var(--gold), 0 0 0 5px #1c0e17, 0 0 40px 6px rgba(255, 205, 120, .25); }
-  .win .plate { width: 92%; }
-  .plaque { --tip: 12px; }
-  .plaque span { font-size: 17px; }
-}
-@media (prefers-reduced-motion: reduce) { .light b { animation: none; display: none; } .plaque { transition: none; } }
