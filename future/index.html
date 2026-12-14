@@ -3,143 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#f6f1e7">
-  <meta name="color-scheme" content="light">
-  <title>А если любимый артист споёт про тебя? · Нейродора Future</title>
-  <meta name="description" content="Две истории слушателей, два личных припева. Попробуй изменить одну строчку. Концепция песен с ИИ-голосом артиста, только с его разрешения.">
-  <link rel="canonical" href="https://neurodora.com/future/">
+  <meta name="theme-color" content="#f5f0e5">
+  <title>Нейродора Future — любимый голос, твоя история</title>
+  <meta name="description" content="Персональные песни на русском, написанные по историям слушателей.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Нейродора Future">
-  <meta property="og:title" content="А если любимый артист споёт про тебя?">
-  <meta property="og:description" content="Поменяй одну деталь и прочти свой припев под музыку. Концепт личных песен с согласия артиста.">
-  <meta property="og:url" content="https://neurodora.com/future/">
+  <meta property="og:title" content="Любимый голос. Твоя история.">
+  <meta property="og:description" content="Персональные песни на русском, написанные по историям слушателей.">
   <meta property="og:image" content="https://neurodora.com/future/day.webp">
-  <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1254">
-  <meta property="og:image:height" content="1254">
-  <meta property="og:image:alt" content="Обложка «До конечной»: Нейродора в красных наушниках у окна электрички">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <meta property="og:url" content="https://neurodora.com/future/">
+  <link rel="canonical" href="https://neurodora.com/future/">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/oswald.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="./fonts/caveat.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./future.css">
-  <script defer src="./future.js"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#demo">К плееру</a>
-  <header class="frame mast">
-    <a href="/" class="wordmark" aria-label="Нейродора, главная"><img alt="" src="./mark.svg" width="39" height="39">нейродора<span>future</span></a>
-    <nav aria-label="Разделы">
-      <a href="#demo" class="listen">Слушать демо</a>
-      <a href="#artist">Артистам</a>
-      <a class="invite" href="/atelier/#contact">Обсудить пилот <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
-    </nav>
+<body>
+  <header class="mast frame">
+    <a class="brand" href="/" aria-label="Нейродора, главная">
+      <img src="./mark.svg" width="27" height="27" alt="">
+      <span>нейродора <em>future</em></span>
+    </a>
+    <p>Концепт</p>
   </header>
-  <main>
-    <section class="frame hero" aria-labelledby="headline">
-      <div class="pitch">
-        <h1 id="headline">А если любимый<br>артист споёт<br><em>про тебя?<svg viewBox="0 0 360 28" aria-hidden="true"><path d="M5 22Q142 -3 349 8Q292 12 256 22Q275 15 317 8Q150 5 5 22Z"/></svg></em></h1>
-        <p>Твоя история в припеве. ИИ поёт голосом артиста только с его разрешения. Финальную запись артист одобряет сам.</p>
-      </div>
-      <div class="release" id="release">
-        <div class="sleeve">
-          <div class="spine" aria-hidden="true"><span>NEURODORA FUTURE</span><span id="side">NF – 01</span></div>
-          <img id="cover" width="1254" height="1254" fetchpriority="high" src="./day.webp" alt="Нейродора в красных наушниках у окна электрички">
-          <div class="coverTitle" aria-hidden="true"><span id="sleeveName">До<br>конечной</span></div>
-          <div class="groove" aria-hidden="true"></div>
-        </div>
-        <div class="slip">
-          <div class="lyric" id="lyric" aria-label="Текст припева" aria-live="polite">
-            <span>мне выходить на третьей</span>
-            <span>я еду до конечной</span>
-            <span>ты думаешь, мне по пути</span>
-            <span>ну да. конечно</span>
-          </div>
-          <svg class="heart" viewBox="0 0 60 58" aria-hidden="true"><path d="M31 51C21 33 -2 23 5 9C10 -1 26 9 29 24C31 4 50 -2 53 9C56 21 41 36 31 51L30 55C25 43 2 24 6 13"/></svg>
-        </div>
-      </div>
-      <div class="deck" id="demo">
-        <div class="player">
-          <button type="button" class="play" id="play" aria-label="Слушать: До конечной" disabled>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path class="start" d="M8 3.3v25.4L29 16z"/><path class="pause" d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg>
-          </button>
-          <div class="record">
-            <div class="track"><h2 id="title" aria-live="polite">До конечной</h2><span id="time">0:15</span></div>
-            <div class="scrub">
-              <svg id="wave" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-              <input type="range" id="progress" aria-label="Перемотка" min="0" max="15" step="0.05" value="0" disabled>
-            </div>
-          </div>
-          <button type="button" id="next" disabled aria-label="Следующая история: «Ты дома?»">
-            <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 5v20l16-10zm17 0h4v20h-4z"/></svg>
-            <span id="count">1 / 2</span>
-          </button>
-        </div>
-        <p class="caption"><span>Инструментал без вокала</span><button type="button" id="switch" disabled>Другая история <span aria-hidden="true">→</span></button></p>
-        <audio preload="metadata" id="audio" src="./day.mp3" aria-label="Инструментальное демо"></audio>
-        <div id="audio-error" role="status" hidden>Не удалось включить музыку. <a id="direct" href="./day.mp3">Открыть MP3</a></div>
-        <div class="story" id="story">
-          <p id="quote">«Всю осень мы ездили вместе до конечной. А мне выходить на <strong>третьей</strong>»</p>
-          <div class="actions">
-            <button type="button" id="edit" aria-expanded="false" aria-controls="editor" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5.5-1.6L21 6.9a1.8 1.8 0 0 0 0-2.6L19.7 3a1.8 1.8 0 0 0-2.6 0L4.6 15.5 3 21zm12.1-16 4 4M4.6 15.5l4 4"/></svg>
-              <span>Изменить деталь</span>
-            </button>
-            <button type="button" id="original" aria-pressed="false" disabled>Сравнить с обычным</button>
-          </div>
-          <div id="editor" hidden>
-            <label id="question" for="detail">На какой остановке тебе выходить?</label>
-            <div class="entry"><input id="detail" maxlength="12" value="третьей" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" id="reset">Сбросить</button></div>
-            <small>Меняется текст, музыка та же. Твоя строчка остаётся в этом окне.</small>
-          </div>
-        </div>
-        <noscript><p>Чтобы менять истории и слушать с подсветкой строк, включи JavaScript. <a href="./day.mp3">Слушать «До конечной»</a> · <a href="./night.mp3">Слушать «Ты дома?»</a></p></noscript>
-      </div>
-    </section>
-    <div class="frame imprint">
-      <span class="code">NF / ДЕМО</span>
-      <p>Независимый проект «Нейродора». Истории вымышлены. Голоса артистов не используются. Заказы пока не принимаем.</p>
+  <main class="hero frame">
+    <div class="copy">
+      <h1>Любимый голос.<br><em>Твоя история.</em></h1>
+      <p>Персональные песни на русском, написанные по историям слушателей</p>
+      <a class="contact" href="/atelier/#contact">Обсудить проект
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
-
-    <section class="artist" id="artist" aria-labelledby="artist-title">
-      <div class="frame artist-inner">
-        <div class="artist-head">
-          <p class="code">Артистам и лейблам</p>
-          <h2 id="artist-title">Ваш голос.<br>Ваше <em>решение.</em></h2>
-          <p>Слушатель получит песню, в которой узнает себя. Вы сможете петь для одного человека, не собирая студию на каждую запись.</p>
-        </div>
-        <div class="veto">
-          <h3>От каких историй можно отказаться?</h3>
-          <p>От любых. Например, артист готов спеть про расставание, но не станет оскорблять человека по имени.</p>
-          <div class="sample" aria-live="polite">
-            <p class="prompt" id="prompt">«Спой, какой мой бывший ужасный. Только с фамилией»</p>
-            <p class="response" id="response">про то, как он тебя бесит, спою. фамилию вычеркни.</p>
-          </div>
-          <button type="button" id="refusal" disabled>Изменить просьбу <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-    </section>
-    <section class="frame pilot" id="pilot" aria-labelledby="pilot-title">
-      <div class="proposal">
-        <p class="code">Предложение для пилота</p>
-        <h2 id="pilot-title">Один артист.<br>Один припев.</h2>
-        <p>Начнём с 15–25 секунд. Проверим, чаще ли слушатели сохраняют личную версию, возвращаются за второй песней и включают оригинал.</p>
-        <a class="contact" id="contact" href="/atelier/#contact">Обсудить пилот <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
-      </div>
-      <dl>
-        <div><dt>До первой ноты</dt><dd>Артист и правообладатели письменно разрешают использовать песню, запись и голос в оговорённых пределах. Отдельно согласуем обучение модели и права на результат. Права на исходники остаются у их владельцев.</dd></div>
-        <div><dt>До отправки слушателю</dt><dd>Артист выбирает темы до генерации и одобряет каждую запись лично. Он может отклонить любую версию и остановить создание новых. У песни будет пометка «Вокал создан с помощью ИИ».</dd></div>
-        <div><dt>Только для слушателя</dt><dd>В пилоте запись останется личной. Публикация потребует отдельного разрешения слушателя, артиста и правообладателей. Истории не пойдут на обучение модели.</dd></div>
-        <div><dt>Кому пойдёт выручка</dt><dd>На время пилота предлагаем 0% комиссии платформы и 100% чистой выручки артисту и правообладателям. Из платежа вычитаются налоги, возвраты и комиссия за оплату. Бюджет производства согласуем отдельно до запуска.</dd></div>
-      </dl>
-    </section>
+    <figure class="image">
+      <img src="./day.webp" width="1254" height="1254" alt="Девушка в красных наушниках у окна электрички" fetchpriority="high">
+    </figure>
   </main>
-  <footer class="frame">
-    <p>Концепт Нейродоры. Участие Доры или других артистов не заявлено.</p>
-    <nav aria-label="Сведения о сайте"><a href="/privacy/">Приватность</a><a href="/terms/">Условия</a><a href="#top">Наверх ↑</a></nav>
-  </footer>
 </body>
 </html>
