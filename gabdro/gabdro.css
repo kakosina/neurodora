@@ -1,0 +1,276 @@
+/* Gabriel DropOut games page: three stained-glass windows in the Heaven academy hall (season 1, episode 1).
+   No captions: each window is the game itself. Logo in the arched tympanum, the game art as leaded glass,
+   a halo above, a gold seal on the sill. The newest game is the tall central window.
+   One screen on desktop; windows stack on phones. */
+@font-face { font-family: "GabRounded"; font-weight: 800; font-display: swap; src: url("/gabdro/fonts/rounded-800.woff2?v=2") format("woff2"); }
+@font-face { font-family: "GabRounded"; font-weight: 900; font-display: swap; src: url("/gabdro/fonts/rounded-900.woff2?v=2") format("woff2"); }
+
+:root {
+  --wall: #24121d;
+  --wood: #4b2a35;
+  --wood-d: #2e1820;
+  --lead: #24111b;
+  --gold: #e6b450;
+  --gold-l: #ffe8a3;
+  --cream: #fff3d6;
+  --ink: #3a1d22;
+  --pad: clamp(14px, 3.4svh, 40px);
+  --foot: 104px;
+  /* central window width; side windows are 86% of it */
+  --wc: min(30vw, calc((100svh - 2 * var(--pad) - var(--foot)) / 1.36));
+  --w: calc(var(--wc) * .86);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+html { overflow-x: clip; }
+body {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--pad) clamp(14px, 3vw, 48px);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 42%, rgba(255, 190, 120, .13), transparent 70%),
+    radial-gradient(ellipse 120% 40% at 50% 112%, rgba(255, 170, 200, .12), transparent 70%),
+    linear-gradient(180deg, #2c1523 0%, var(--wall) 55%, #160a11 100%);
+  color: var(--cream);
+  font: 800 17px/1.45 GabRounded, "M PLUS Rounded 1c", "Arial Rounded MT Bold", system-ui, sans-serif;
+  overflow-x: clip;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* sunlight falling through the windows, and a few feathers */
+.light { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.beam {
+  position: absolute; top: -20%; width: 20vw; height: 150%;
+  background: linear-gradient(180deg, rgba(255, 226, 160, .16), rgba(255, 226, 160, 0) 72%);
+  rotate: 16deg; filter: blur(8px);
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+.b1 { left: 10%; } .b2 { left: 40%; width: 24vw; animation-delay: -3s; } .b3 { left: 72%; animation-delay: -6s; }
+@keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
+.light b {
+  position: absolute; top: -40px; width: 14px; height: 34px;
+  background: linear-gradient(90deg, #fff 0 46%, #e9dcf0 46% 54%, #fff 54%);
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  opacity: .7; animation: fall 18s linear infinite;
+}
+.f1 { left: 22%; animation-delay: -4s !important; }
+.f2 { left: 61%; animation-duration: 23s !important; animation-delay: -13s !important; }
+.f3 { left: 88%; animation-duration: 20s !important; animation-delay: -8s !important; }
+@keyframes fall {
+  0% { translate: 0 0; rotate: 20deg; }
+  50% { translate: -40px 55vh; rotate: -25deg; }
+  100% { translate: 10px 115vh; rotate: 30deg; }
+}
+
+/* the three windows */
+.nave {
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: clamp(22px, 4.2vw, 76px);
+}
+.win {
+  --s: var(--w);
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(var(--s) * .13);
+  transition: translate .25s ease;
+}
+.win.main { --s: var(--wc); }
+
+/* coloured light thrown on the floor */
+.win::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(var(--s) * -.1);
+  width: 135%; height: calc(var(--s) * .16); translate: -50% 0;
+  background: linear-gradient(90deg, #f48fb1, #ffd166 30%, #80d4c8 55%, #b39ddb 80%, #90c8ff);
+  border-radius: 50%; filter: blur(22px); opacity: .22;
+  transition: opacity .25s;
+}
+
+.halo {
+  position: absolute; top: calc(var(--s) * .015); left: 50%; translate: -50% 0;
+  width: calc(var(--s) * .4); height: calc(var(--s) * .08);
+  border: calc(var(--s) * .02) solid #ffd75e; border-radius: 50%;
+  box-shadow: 0 0 22px 6px rgba(255, 215, 94, .5), inset 0 0 10px 2px rgba(255, 215, 94, .55);
+  animation: hover-halo 4.5s ease-in-out infinite;
+}
+.win:nth-child(2) .halo { animation-delay: -1.5s; }
+.win:nth-child(3) .halo { animation-delay: -3s; }
+@keyframes hover-halo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--s) * -.025)); } }
+
+/* wooden frame with a gold edge; the arch is a true semicircle */
+.frame {
+  display: block; width: var(--s);
+  color: inherit; text-decoration: none; outline: none; -webkit-tap-highlight-color: transparent;
+  border: calc(var(--s) * .03) solid var(--wood);
+  border-radius: calc(var(--s) * .5) calc(var(--s) * .5) 6px 6px;
+  overflow: hidden; background: var(--lead);
+  box-shadow:
+    inset 0 0 0 2px var(--wood-d),
+    0 0 0 3px var(--gold),
+    0 0 0 7px #170a11,
+    0 0 60px 8px rgba(255, 205, 130, .24),
+    0 0 160px 30px rgba(255, 180, 200, .08);
+  transition: box-shadow .25s;
+}
+
+/* outer border of small coloured glass: a fan along the arch, little squares down the sides */
+.rim {
+  display: block; padding: calc(var(--s) * .04);
+  background:
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--lead) 0 2.2deg, transparent 2.2deg 15deg) top / 100% calc(var(--s) * .44) no-repeat,
+    conic-gradient(from -90deg at 50% 100%, #f48fb1 0 15deg, #ffd166 0 30deg, #80d4c8 0 45deg, #b39ddb 0 60deg, #90c8ff 0 75deg, #ffb08a 0 90deg,
+      #f48fb1 0 105deg, #ffd166 0 120deg, #80d4c8 0 135deg, #b39ddb 0 150deg, #90c8ff 0 165deg, #ffb08a 0 180deg, transparent 0) top / 100% calc(var(--s) * .44) no-repeat,
+    repeating-linear-gradient(180deg, var(--lead) 0 3px, #ffb08a 3px 24px, var(--lead) 24px 27px, #90c8ff 27px 48px, var(--lead) 48px 51px,
+      #ffd166 51px 72px, var(--lead) 72px 75px, #f48fb1 75px 96px, var(--lead) 96px 99px, #80d4c8 99px 120px, var(--lead) 120px 123px, #b39ddb 123px 144px);
+  border-radius: inherit;
+}
+.pane {
+  position: relative; display: block; overflow: hidden;
+  border-radius: calc(var(--s) * .46) calc(var(--s) * .46) 2px 2px;
+  box-shadow: 0 0 0 3px var(--lead);
+  background: var(--lead);
+}
+
+/* tympanum: a sunburst of coloured glass behind the logo */
+.tymp {
+  position: relative; display: grid; place-items: end center;
+  height: calc(var(--s) * .4);
+  background:
+    radial-gradient(ellipse 58% 78% at 50% 100%, rgba(255, 252, 236, .97), rgba(255, 248, 225, .8) 46%, rgba(255, 248, 225, 0) 78%),
+    radial-gradient(circle at 50% 100%, transparent 0 calc(var(--s) * .3), var(--lead) 0 calc(var(--s) * .312), transparent 0),
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--lead) 0 1.3deg, transparent 1.3deg 12deg),
+    conic-gradient(from -90deg at 50% 100%, #b39ddb 0 12deg, #f48fb1 0 24deg, #ffd166 0 36deg, #90c8ff 0 48deg, #80d4c8 0 60deg, #ffb08a 0 72deg,
+      #f48fb1 0 84deg, #fff0c2 0 96deg, #f48fb1 0 108deg, #ffb08a 0 120deg, #80d4c8 0 132deg, #90c8ff 0 144deg, #ffd166 0 156deg, #f48fb1 0 168deg, #b39ddb 0 180deg, transparent 0);
+  border-bottom: calc(var(--s) * .022) solid var(--wood);
+  line-height: 0;
+}
+.logo {
+  width: 88%; height: calc(var(--s) * .27); object-fit: contain;
+  margin-bottom: calc(var(--s) * .025);
+  filter: drop-shadow(0 2px 0 rgba(58, 29, 34, .3));
+}
+
+/* the game as leaded glass: art + coloured panes + lead lines + two iron saddle bars */
+.glass { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.art { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.12) contrast(1.04); transition: filter .25s, scale .6s ease; }
+.glass::before, .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.glass::before {
+  background: url("/gabdro/img/tint.svg") center / 100% 100%;
+  mix-blend-mode: soft-light;
+}
+.glass::after {
+  background:
+    linear-gradient(180deg, transparent calc(36% - var(--s) * .005), #1a0c13 0 calc(36% + var(--s) * .005), transparent 0),
+    linear-gradient(180deg, transparent calc(70% - var(--s) * .005), #1a0c13 0 calc(70% + var(--s) * .005), transparent 0),
+    radial-gradient(ellipse 70% 60% at 35% 25%, rgba(255, 255, 255, .16), transparent 70%),
+    url("/gabdro/img/leads.svg") center / 100% 100%;
+  opacity: .78;
+  box-shadow: inset 0 0 calc(var(--s) * .08) rgba(30, 10, 20, .55);
+}
+.win:nth-child(2) .glass::before, .win:nth-child(2) .glass::after { transform: scaleX(-1); }
+.win:nth-child(3) .glass::before { transform: scaleY(-1); }
+
+/* stone sill and the gold seal (play) */
+.sill {
+  position: relative; display: block;
+  width: calc(var(--s) * 1.14); height: calc(var(--s) * .065); margin-top: -1px;
+  background: linear-gradient(180deg, #7a4a52 0%, #5a323c 35%, #321a23 100%);
+  border-radius: 5px 5px 3px 3px;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 190, .28), 0 0 0 2px #1a0c12, 0 10px 22px rgba(0, 0, 0, .55);
+}
+.sill { display: flex; justify-content: center; align-items: center; gap: calc(var(--s) * .035); }
+.seal {
+  position: relative; display: block; flex: none;
+  width: calc(var(--s) * .15); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--gold-l), #f4cd6a 45%, #b67d22 100%);
+  box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 22px 4px rgba(255, 205, 100, .45);
+  outline: none; -webkit-tap-highlight-color: transparent;
+  transition: scale .2s, box-shadow .2s, filter .2s;
+}
+.seal::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: polygon(38% 27%, 76% 50%, 38% 73%); }
+/* trailer: a smaller seal with a little film screen */
+.seal.trailer { width: calc(var(--s) * .1); margin-right: calc(var(--s) * -.135); }
+.seal.trailer::before { inset: 30% 22%; border-radius: 22%; clip-path: none; }
+.seal.trailer::after {
+  content: ""; position: absolute; inset: 39% 38% 39% 43%; background: var(--gold-l);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.seal:hover, .seal:focus-visible { scale: 1.12; filter: brightness(1.08); box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
+.seal:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
+.seal:active { scale: .96; }
+
+/* a window you can step into */
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) { translate: 0 calc(var(--s) * -.02); }
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) .art { filter: saturate(1.25) contrast(1.05) brightness(1.1); scale: 1.03; }
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) .frame {
+  box-shadow:
+    inset 0 0 0 2px var(--wood-d),
+    0 0 0 3px var(--gold-l),
+    0 0 0 7px #170a11,
+    0 0 80px 16px rgba(255, 215, 140, .42),
+    0 0 200px 40px rgba(255, 180, 200, .14);
+}
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible)::after { opacity: .42; }
+.frame:focus-visible { outline: 3px solid #fff; outline-offset: 9px; }
+
+/* studio name and the links */
+.studio {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-top: clamp(26px, 4.4svh, 46px);
+}
+.name {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; text-align: center;
+  font-weight: 900; font-size: clamp(12px, min(1vw, 1.8svh), 14px); letter-spacing: .12em;
+  color: var(--gold-l); text-shadow: 0 0 14px rgba(255, 210, 120, .45), 0 2px 0 #12080e;
+}
+.name::before, .name::after {
+  content: ""; flex: none; width: clamp(24px, 5vw, 80px); height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.name::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+.links { display: flex; gap: 12px; filter: drop-shadow(0 4px 0 #12080e) drop-shadow(0 0 14px rgba(255, 200, 90, .3)); }
+.plaque {
+  --tip: 12px;
+  display: block; padding: 2px; text-decoration: none;
+  background: #7a4a14;
+  clip-path: polygon(var(--tip) 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, var(--tip) 100%, 0 50%);
+  transition: transform .12s, filter .12s;
+}
+.plaque span {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px calc(var(--tip) + 10px);
+  background: linear-gradient(180deg, var(--gold-l) 0%, #f4cd6a 45%, #c8902c 100%);
+  clip-path: polygon(calc(var(--tip) - 1px) 0, calc(100% - var(--tip) + 1px) 0, 100% 50%, calc(100% - var(--tip) + 1px) 100%, calc(var(--tip) - 1px) 100%, 0 50%);
+  color: var(--ink); font-weight: 900; font-size: clamp(13px, min(1.05vw, 1.9svh), 15px); line-height: 1.1; letter-spacing: .04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+}
+.plaque svg { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+.plaque:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.plaque:active { transform: translateY(2px); }
+.plaque:focus-visible { outline: none; filter: brightness(1.15); }
+.plaque:focus-visible span { box-shadow: inset 0 0 0 2px #fff; }
+
+/* tablets: still three in a row, page may scroll */
+@media (max-width: 1000px) {
+  :root { --wc: 30vw; }
+  .nave { gap: 3vw; }
+}
+/* phones: one window under another, the newest first */
+@media (max-width: 680px) {
+  :root { --wc: min(80vw, 400px); --w: var(--wc); }
+  body { justify-content: flex-start; padding-block: 28px; }
+  .nave { flex-direction: column; align-items: center; gap: 46px; }
+  .win.main { order: -1; }
+  .frame { box-shadow: inset 0 0 0 2px var(--wood-d), 0 0 0 2px var(--gold), 0 0 0 5px #170a11, 0 0 44px 6px rgba(255, 205, 130, .22); }
+  .studio { margin-top: 44px; }
+  .name { font-size: 12px; letter-spacing: .08em; line-height: 1.5; }
+  .name::before, .name::after { width: 18px; }
+  .links { gap: 8px; }
+  .plaque { --tip: 10px; }
+  .plaque span { font-size: 14px; padding: 9px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light b { animation: none; display: none; }
+  .beam, .halo { animation: none; }
+  .win, .art, .seal, .frame, .plaque { transition: none; }
+}
