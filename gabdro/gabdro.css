@@ -2,8 +2,8 @@
    No captions: each window is the game itself. Logo in the arched tympanum, the game art as leaded glass,
    a halo above, a gold seal on the sill. The newest game is the tall central window.
    One screen on desktop; windows stack on phones. */
-@font-face { font-family: "GabRounded"; font-weight: 800; font-display: swap; src: url("/gabdro/fonts/rounded-800.woff2") format("woff2"); }
-@font-face { font-family: "GabRounded"; font-weight: 900; font-display: swap; src: url("/gabdro/fonts/rounded-900.woff2") format("woff2"); }
+@font-face { font-family: "GabRounded"; font-weight: 800; font-display: swap; src: url("/gabdro/fonts/rounded-800.woff2?v=2") format("woff2"); }
+@font-face { font-family: "GabRounded"; font-weight: 900; font-display: swap; src: url("/gabdro/fonts/rounded-900.woff2?v=2") format("woff2"); }
 
 :root {
   --wall: #24121d;
@@ -17,7 +17,7 @@
   --pad: clamp(14px, 3.4svh, 40px);
   --foot: 104px;
   /* central window width; side windows are 86% of it */
-  --wc: min(29vw, calc((100svh - 2 * var(--pad) - var(--foot)) / 1.56));
+  --wc: min(30vw, calc((100svh - 2 * var(--pad) - var(--foot)) / 1.36));
   --w: calc(var(--wc) * .86);
   color-scheme: dark;
 }
@@ -72,9 +72,7 @@ body {
   --s: var(--w);
   position: relative; display: flex; flex-direction: column; align-items: center;
   padding-top: calc(var(--s) * .13);
-  color: inherit; text-decoration: none; outline: none;
   transition: translate .25s ease;
-  -webkit-tap-highlight-color: transparent;
 }
 .win.main { --s: var(--wc); }
 
@@ -101,6 +99,7 @@ body {
 /* wooden frame with a gold edge; the arch is a true semicircle */
 .frame {
   display: block; width: var(--s);
+  color: inherit; text-decoration: none; outline: none; -webkit-tap-highlight-color: transparent;
   border: calc(var(--s) * .03) solid var(--wood);
   border-radius: calc(var(--s) * .5) calc(var(--s) * .5) 6px 6px;
   overflow: hidden; background: var(--lead);
@@ -151,7 +150,7 @@ body {
 }
 
 /* the game as leaded glass: art + coloured panes + lead lines + two iron saddle bars */
-.glass { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.glass { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
 .art { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.12) contrast(1.04); transition: filter .25s, scale .6s ease; }
 .glass::before, .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .glass::before {
@@ -178,22 +177,31 @@ body {
   border-radius: 5px 5px 3px 3px;
   box-shadow: inset 0 2px 0 rgba(255, 224, 190, .28), 0 0 0 2px #1a0c12, 0 10px 22px rgba(0, 0, 0, .55);
 }
+.sill { display: flex; justify-content: center; align-items: center; gap: calc(var(--s) * .035); }
 .seal {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  position: relative; display: block; flex: none;
   width: calc(var(--s) * .15); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, var(--gold-l), #f4cd6a 45%, #b67d22 100%);
   box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 22px 4px rgba(255, 205, 100, .45);
-  transition: scale .2s, box-shadow .2s;
+  outline: none; -webkit-tap-highlight-color: transparent;
+  transition: scale .2s, box-shadow .2s, filter .2s;
 }
-.seal::before {
-  content: ""; position: absolute; inset: 0; background: var(--ink);
-  clip-path: polygon(38% 27%, 76% 50%, 38% 73%);
+.seal::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: polygon(38% 27%, 76% 50%, 38% 73%); }
+/* trailer: a smaller seal with a little film screen */
+.seal.trailer { width: calc(var(--s) * .1); margin-right: calc(var(--s) * -.135); }
+.seal.trailer::before { inset: 30% 22%; border-radius: 22%; clip-path: none; }
+.seal.trailer::after {
+  content: ""; position: absolute; inset: 39% 38% 39% 43%; background: var(--gold-l);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
+.seal:hover, .seal:focus-visible { scale: 1.12; filter: brightness(1.08); box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
+.seal:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
+.seal:active { scale: .96; }
 
 /* a window you can step into */
-a.win:hover, a.win:focus-visible { translate: 0 calc(var(--s) * -.02); }
-a.win:hover .art, a.win:focus-visible .art { filter: saturate(1.25) contrast(1.05) brightness(1.1); scale: 1.03; }
-a.win:hover .frame, a.win:focus-visible .frame {
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) { translate: 0 calc(var(--s) * -.02); }
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) .art { filter: saturate(1.25) contrast(1.05) brightness(1.1); scale: 1.03; }
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible) .frame {
   box-shadow:
     inset 0 0 0 2px var(--wood-d),
     0 0 0 3px var(--gold-l),
@@ -201,23 +209,21 @@ a.win:hover .frame, a.win:focus-visible .frame {
     0 0 80px 16px rgba(255, 215, 140, .42),
     0 0 200px 40px rgba(255, 180, 200, .14);
 }
-a.win:hover::after, a.win:focus-visible::after { opacity: .42; }
-a.win:hover .seal, a.win:focus-visible .seal { scale: 1.1; box-shadow: 0 0 0 calc(var(--s) * .008 + 1px) #7a4a14, 0 0 0 calc(var(--s) * .016 + 2px) #1a0c12, 0 0 30px 8px rgba(255, 215, 120, .7); }
-a.win:active { translate: 0 2px; }
-a.win:focus-visible .frame { outline: 3px solid #fff; outline-offset: 9px; }
+.win:has(.frame:hover, .frame:focus-visible, .play:hover, .play:focus-visible)::after { opacity: .42; }
+.frame:focus-visible { outline: 3px solid #fff; outline-offset: 9px; }
 
-/* Kakosina Game Studio and the links */
+/* studio name and the links */
 .studio {
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   margin-top: clamp(26px, 4.4svh, 46px);
 }
 .name {
-  display: flex; align-items: center; gap: 14px; margin: 0;
-  font-weight: 900; font-size: clamp(13px, min(1.15vw, 2svh), 16px); letter-spacing: .2em;
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; text-align: center;
+  font-weight: 900; font-size: clamp(12px, min(1vw, 1.8svh), 14px); letter-spacing: .12em;
   color: var(--gold-l); text-shadow: 0 0 14px rgba(255, 210, 120, .45), 0 2px 0 #12080e;
 }
 .name::before, .name::after {
-  content: ""; width: clamp(28px, 6vw, 90px); height: 2px;
+  content: ""; flex: none; width: clamp(24px, 5vw, 80px); height: 2px;
   background: linear-gradient(90deg, transparent, var(--gold));
 }
 .name::after { background: linear-gradient(270deg, transparent, var(--gold)); }
@@ -256,8 +262,11 @@ a.win:focus-visible .frame { outline: 3px solid #fff; outline-offset: 9px; }
   .win.main { order: -1; }
   .frame { box-shadow: inset 0 0 0 2px var(--wood-d), 0 0 0 2px var(--gold), 0 0 0 5px #170a11, 0 0 44px 6px rgba(255, 205, 130, .22); }
   .studio { margin-top: 44px; }
-  .name { font-size: 13px; letter-spacing: .14em; }
-  .plaque span { font-size: 15px; padding-block: 9px; }
+  .name { font-size: 12px; letter-spacing: .08em; line-height: 1.5; }
+  .name::before, .name::after { width: 18px; }
+  .links { gap: 8px; }
+  .plaque { --tip: 10px; }
+  .plaque span { font-size: 14px; padding: 9px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .light b { animation: none; display: none; }
