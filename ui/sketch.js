@@ -9,7 +9,7 @@
   const DECOR = [
     '.nd-doodle svg', '.hero .doodle svg', '.copy-doodle svg', '.dossier i svg', '.telegram-flight', '.function-mark',
     '.follow-star svg', '.follow-section h2 svg', '.baseline-game-spark', '.reading-doodle svg', '.baseline-song-header .ui-icon-music',
-    '.nd-album-btn svg', '.nd-sticker svg'
+    '.nd-album-btn svg', '.nd-sticker svg', '.fu-ink svg'
   ].join(',');
   // Doodles that sit on their own on the page can be tapped away.
   const LOOSE = '.nd-doodle, .hero .doodle, .copy-doodle, .follow-star, .reading-doodle';
@@ -195,7 +195,9 @@
     '.library-hero h1', '.article-card', '.baseline-song-header', '.baseline-lyrics',
     // Articles: titles, photos, notes, drawn boxes, torn quotes and page turns.
     '.cr-hero h1', '.crx-hero h1', '.cr-figure', '.crx-figure', '.cr-side', '.cr-note', '.crx-call', '.cr-card',
-    '.cr-example', '.cr-big', '.crx-big', '.cr-article h2', '.crx-article h2', '.article-pager-link'
+    '.cr-example', '.cr-big', '.crx-big', '.cr-article h2', '.crx-article h2', '.article-pager-link',
+    // The /future page: headings, cards, notes and the request demo.
+    '.fu-page h1', '.fu-page h2', '.fu-hero-art', '.fu-card', '.fu-step', '.fu-note', '.fu-proof', '.fu-demo', '.fu-win-col'
   ].join(',');
   const framed = el => !el.matches('h1,h2,.hero-lead,.hero-title-wordmark,.cr-big,.crx-big');
   if (!reduce.matches && io) {
