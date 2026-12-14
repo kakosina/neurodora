@@ -93,6 +93,10 @@
       add('.library-cta',2,3);
     } else if (document.querySelector('.baseline-song')) {
       add('.baseline-song-header',3,2); add('.baseline-lyrics',4,1);
+    } else if (document.querySelector('.ab-page')) {
+      add('#ab-hero',2,0); add('#ab-team',3,2); add('#ab-cycle',3,3); add('#ab-memory',3,1);
+    } else if (document.querySelector('.legal-main')) {
+      add('.legal-main',5,1);
     } else if (document.querySelector('.visual-article')) {
       add('#about',3,0); add('#how',2,2); add('#identity',2,4); add('#now',2,1);
     } else if (document.querySelector('.fu-page')) {
