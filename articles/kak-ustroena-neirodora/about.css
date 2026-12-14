@@ -1,0 +1,102 @@
+/* "How Neurodora works": how the idea runs on its own, drawn into the site's
+   notebook (ui/notebook.css): the agent team around her core, the daily loop
+   and the memory that grows. Pen lines are inked by ui/sketch.js (.ab-ink svg). */
+.ab-body {
+  --ab-ink: #202120;
+  --ab-red: #d63d4f;
+  --ab-card: #fffdf8;
+  --ab-hand: 'Neucha', 'Shantell Sans', cursive;
+  --ab-num: 'Oswald', Impact, sans-serif;
+  color: var(--ab-ink);
+}
+.ab-page { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 70px; font: 500 17px/1.6 'Manrope', Arial, sans-serif; }
+.ab-page section { padding-top: clamp(56px, 8vw, 110px); }
+.ab-page h1, .ab-page h2 { margin: 0; font-family: var(--ab-hand); font-weight: 400; text-transform: uppercase; line-height: .98; }
+.ab-page h1 { font-size: clamp(54px, 9.5vw, 132px); max-width: 11ch; }
+.ab-page h2 { font-size: clamp(40px, 6vw, 76px); }
+.ab-page h1 em, .ab-page h2 em { font-style: normal; color: var(--ab-red); }
+.ab-page .ab-hero { padding-top: clamp(40px, 6vw, 84px); }
+.ab-lead { max-width: 34em; margin: 26px 0 0; font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; line-height: 1.5; }
+.ab-fact { margin: 14px 0 0; font: 400 20px/1.3 var(--ab-hand); opacity: .7; }
+.ab-sub { max-width: 36em; margin: 16px 0 0; font-size: clamp(17px, 1.5vw, 19px); }
+
+/* Paper pieces share one hand-cut look. */
+.ab-agent, .ab-step, .ab-note {
+  background: var(--ab-card); border: 2.5px solid var(--ab-ink); border-radius: 12px 16px 10px 14px; box-shadow: 4px 6px 0 var(--ab-ink);
+}
+.ab-ink svg { display: block; width: 100%; height: 100%; color: inherit; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ab-ink .nd-faint { stroke-width: 1.4; opacity: .5; }
+.ab-ink .fu-red { color: var(--ab-red); }
+.ab-core {
+  position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 27%; aspect-ratio: 1; translate: -50% -50%; rotate: -4deg;
+  color: #fff; background: var(--ab-red); border: 2.5px solid var(--ab-ink); border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%; box-shadow: 4px 6px 0 var(--ab-ink);
+  animation: ab-breathe 4.6s ease-in-out infinite;
+}
+.ab-core b { font: 400 clamp(26px, 3.6vw, 44px)/.9 var(--ab-hand); text-align: center; }
+@keyframes ab-breathe { 50% { scale: 1.04; } }
+
+/* The team: seven agents on pen spokes around Neurodora. */
+.ab-team-wrap { position: relative; width: min(100%, 900px); aspect-ratio: 640 / 520; margin: 34px auto 0; }
+.ab-team-ink, .ab-cycle-ink { position: absolute; inset: 0; color: var(--ab-ink); }
+.ab-agents, .ab-steps, .ab-notes { list-style: none; margin: 0; padding: 0; }
+.ab-agent {
+  position: absolute; z-index: 1; display: grid; justify-items: center; gap: 2px; width: max-content; max-width: 210px; padding: 10px 16px 11px;
+  translate: -50% -50%; text-align: center; transition: translate .25s ease, box-shadow .25s ease;
+}
+.ab-agent:nth-child(odd) { rotate: -1.2deg; }
+.ab-agent:nth-child(even) { rotate: 1deg; }
+.ab-agent:hover { translate: -50% calc(-50% - 8px); box-shadow: 6px 11px 0 var(--ab-ink); }
+.ab-agent span, .ab-step span, .ab-note span { font: 700 19px/1.05 var(--ab-num); text-transform: uppercase; }
+.ab-agent small, .ab-step small, .ab-note small { font: 400 18px/1.1 var(--ab-hand); opacity: .78; }
+.ab-agent:nth-child(1) { background: #fff1a6; }
+.ab-agent:nth-child(4) { background: #d4effa; }
+.ab-agent:nth-child(6) { background: #ffd9de; }
+
+/* Every day in a loop: five stops on a pen loop. */
+.ab-cycle-wrap { position: relative; width: min(100%, 820px); aspect-ratio: 600 / 460; margin: 34px auto 0; }
+.ab-core-sm { width: 24%; }
+.ab-step {
+  position: absolute; z-index: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 10px; width: max-content; max-width: 240px;
+  padding: 10px 14px 10px 10px; translate: -50% -50%;
+}
+.ab-step b { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; color: #fff; background: var(--ab-red); border-radius: 50% 46% 52% 48%; font: 700 18px/1 var(--ab-num); }
+
+/* Memory: three notes feed tomorrow. */
+.ab-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; max-width: 980px; margin: 40px auto 0; }
+.ab-note { display: grid; gap: 6px; padding: 20px 22px 22px; }
+.ab-note-0 { background: #fff1a6; rotate: -1.4deg; }
+.ab-note-1 { background: #d4effa; rotate: .8deg; }
+.ab-note-2 { background: #ffd9de; rotate: -.6deg; }
+.ab-note small { font-size: 20px; }
+.ab-mem-ink { max-width: 980px; height: clamp(60px, 8vw, 100px); margin: 8px auto 0; color: var(--ab-ink); }
+.ab-mem-out {
+  width: fit-content; max-width: 100%; margin: 10px auto 0; padding: 14px 26px; color: #fff; background: var(--ab-red);
+  border: 2.5px solid var(--ab-ink); border-radius: 30px 34px 28px 32px; box-shadow: 4px 6px 0 var(--ab-ink); rotate: -1deg;
+  font: 400 clamp(22px, 2.6vw, 30px)/1.15 var(--ab-hand); text-align: center;
+}
+
+@media (max-width: 760px) {
+  .ab-page { width: calc(100% - 32px); font-size: 16px; }
+  /* Diagrams become columns with pen arrows between the cards. */
+  .ab-team-wrap, .ab-cycle-wrap { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; }
+  .ab-team-ink, .ab-cycle-ink { display: none; }
+  .ab-core { position: relative; left: auto; top: auto; translate: none; width: 130px; margin-bottom: 26px; }
+  .ab-core-sm { display: none; }
+  .ab-agents { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+  .ab-agent { position: relative; left: auto !important; top: auto !important; translate: none; width: auto; max-width: none; }
+  .ab-agent:hover { translate: 0 -6px; }
+  .ab-agent:last-child { grid-column: 1 / -1; justify-self: center; }
+  .ab-agent span { font-size: 17px; }
+  .ab-agent small { font-size: 16px; }
+  .ab-steps { display: flex; flex-direction: column; align-items: center; }
+  .ab-step { position: relative; left: auto !important; top: auto !important; translate: none; max-width: 100%; }
+  .ab-steps li + li { margin-top: 38px; }
+  .ab-step + .ab-step::before { content: '↓'; position: absolute; left: 50%; top: -34px; translate: -50% 0; font: 400 26px/1 var(--ab-hand); color: var(--ab-red); }
+  .ab-notes { grid-template-columns: 1fr; gap: 20px; }
+  .ab-mem-ink { display: none; }
+  .ab-mem-out { margin-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-core { animation: none; }
+  .ab-agent { transition: none; }
+}
