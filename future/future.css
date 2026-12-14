@@ -12,7 +12,8 @@ body{margin:0;font:500 16px/1.5 Manrope,Arial,sans-serif}
 .copy{position:relative;z-index:1}
 h1{font:650 clamp(55px,6.45vw,112px)/1.02 Oswald,Impact,sans-serif;letter-spacing:-.019em;margin:0;text-wrap:balance}
 h1 em{color:var(--red);font-style:normal}
-.copy p{max-width:22em;font-size:clamp(17px,1.43vw,21px);line-height:1.55;margin:26px 0 30px}
+.copy p{max-width:24em;font-size:clamp(17px,1.43vw,21px);line-height:1.48;margin:24px 0 0}
+.copy .value{font-size:clamp(15px,1.22vw,18px);font-weight:800;margin:15px 0 25px}
 .contact{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:13px;background:var(--red);color:white;padding:11px 17px;font-size:14px;font-weight:800;text-decoration:none;transition:background .16s ease}
 .contact:hover{background:#841f19}
 a:focus-visible{outline:2px solid #211c1a;outline-offset:5px}
@@ -24,8 +25,8 @@ a:focus-visible{outline:2px solid #211c1a;outline-offset:5px}
   .frame{width:calc(100% - 36px)}.mast{padding:14px 0}.mast p{font-size:11px}
   .hero{min-height:0;grid-template-columns:1fr;padding:30px 0 24px;gap:25px;align-items:start}
   h1{font-size:clamp(47px,9vw,67px);line-height:1}
-  .copy p{font-size:16px;margin:16px 0 19px;max-width:22em}
+  .copy p{font-size:16px;margin:16px 0 0;max-width:22em}.copy .value{font-size:14px;margin:11px 0 19px}
   .contact{min-height:44px}.image{aspect-ratio:1.22}.image img{object-position:55% 39%}
 }
-@media(max-width:370px){.frame{width:calc(100% - 28px)}.hero{padding-top:25px;gap:20px}h1{font-size:43px}.copy p{font-size:15px}.image{aspect-ratio:1.3}}
+@media(max-width:370px){.frame{width:calc(100% - 28px)}.hero{padding-top:25px;gap:20px}h1{font-size:43px}.copy p{font-size:15px}.copy .value{font-size:13px}.image{aspect-ratio:1.3}}
 @media(prefers-reduced-motion:reduce){.contact{transition:none}}
