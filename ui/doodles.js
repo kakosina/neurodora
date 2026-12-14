@@ -95,6 +95,8 @@
       add('.baseline-song-header',3,2); add('.baseline-lyrics',4,1);
     } else if (document.querySelector('.visual-article')) {
       add('#about',3,0); add('#how',2,2); add('#identity',2,4); add('#now',2,1);
+    } else if (document.querySelector('.fu-page')) {
+      add('#fu-hero',2,0); add('#fu-stats',3,2); add('#fu-luxury',3,1); add('#fu-why',3,4); add('#fu-dora',2,3); add('#fu-winwin',3,0);
     } else if (document.querySelector('.article-body')) {
       add('.cr-hero,.crx-hero,.article-hero',2,0);
       add('.cr-layout,.crx-layout,.article-content,.article-paper',6,2);
