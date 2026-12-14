@@ -1,22 +1,66 @@
+/* Site footer: a black sheet torn out of the notebook (like the articles
+   section), chalky ink, the hand-written wordmark and links that get a
+   coloured pen underline on hover, as in the header. */
 .site-legal-footer,
 .site-legal-footer * {
   box-sizing: border-box;
 }
 
 .site-legal-footer {
-  color: #fbf0df;
-  background: #202120;
-  border-top: 4px solid #d94052;
+  --fo-ink: #fbf0df;
+  --fo-red: #ee5e66;
+  --fo-sheet: #1d1e1d;
+  --fo-tear-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30' viewBox='0 0 300 30'%3E%3Cpath d='M0 30L0.0 15.4 4.3 15.2 8.6 14.9 11.0 15.7 16.1 11.3 22.5 13.8 25.2 10.7 27.5 11.4 29.6 12.7 35.4 13.0 39.6 13.8 42.9 15.5 48.7 14.3 51.7 14.7 55.5 15.2 61.8 12.7 67.9 13.4 71.7 11.3 77.2 10.6 83.5 11.7 86.0 10.4 88.8 12.5 91.6 13.1 96.5 9.8 99.5 10.3 105.1 10.1 108.1 10.5 113.0 9.0 115.9 9.7 119.4 6.5 124.0 10.0 127.7 11.4 131.9 12.4 134.7 10.7 140.4 11.9 145.7 16.0 152.0 16.7 155.9 17.5 158.9 16.7 164.6 16.8 167.4 15.3 172.0 18.6 175.2 19.0 177.3 16.0 179.6 15.6 184.1 15.3 190.1 19.3 195.3 17.2 197.4 14.4 202.6 20.0 206.7 17.6 213.2 14.4 218.5 18.4 223.7 18.1 227.3 17.8 233.2 16.9 239.1 18.1 242.8 18.5 245.2 18.9 251.1 19.8 256.5 19.4 262.2 17.1 264.4 19.6 267.4 20.0 272.2 20.9 274.2 17.8 277.1 16.9 282.1 17.7 285.6 18.3 289.5 18.5 295.5 15.6 298.9 13.9 300.0 15.4L300 30Z'/%3E%3C/svg%3E");
+  --fo-tear-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='30' viewBox='0 0 170 30'%3E%3Cpath d='M0 30L0.0 14.5 3.9 15.5 6.8 15.8 10.8 16.4 14.7 17.6 18.3 15.7 23.0 18.7 29.3 17.0 33.0 17.7 36.4 15.1 41.7 17.3 46.5 15.4 50.0 18.6 52.5 13.5 57.1 19.5 60.8 17.5 66.3 19.4 68.7 20.7 74.5 18.0 80.6 18.9 83.4 19.5 85.5 18.9 91.8 17.4 96.3 17.4 99.8 16.7 102.7 12.1 105.6 16.1 108.5 12.1 111.3 14.3 114.4 14.0 118.5 13.9 124.1 17.0 128.0 16.1 132.8 13.8 136.7 16.0 141.2 16.8 144.7 13.9 147.8 15.9 152.2 11.5 156.3 12.4 158.4 12.1 161.0 14.7 166.1 12.1 170.0 12.4 170.0 14.5L170 30Z'/%3E%3C/svg%3E");
+  --fo-fibre-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30' viewBox='0 0 300 30'%3E%3Cpath d='M0 30L0.0 6.4 5.3 8.6 11.6 7.2 14.1 6.0 18.5 3.5 21.8 9.5 24.5 8.8 29.3 9.2 32.2 5.4 38.2 6.3 42.6 9.2 48.8 9.6 54.8 7.0 57.6 3.5 62.3 4.9 65.8 6.9 70.0 6.7 75.2 4.8 77.3 9.4 79.3 9.6 83.9 0.2 90.2 5.4 96.4 10.6 100.0 7.9 102.5 9.6 108.4 5.3 110.8 7.6 116.9 8.4 121.4 8.9 124.2 7.7 129.3 14.7 131.5 15.0 135.3 10.4 141.0 12.6 143.3 15.9 149.1 11.1 155.3 14.7 157.8 13.4 163.6 12.4 170.1 15.9 174.1 13.1 178.3 11.5 181.0 11.9 187.3 13.1 190.8 9.3 196.3 14.3 201.9 13.5 206.8 13.4 212.0 10.3 217.5 13.2 223.7 13.2 225.8 12.6 230.8 12.2 235.7 14.6 240.6 14.2 244.2 14.9 249.3 15.6 253.6 12.2 259.4 14.4 264.5 12.3 267.3 12.4 272.3 9.2 277.8 9.8 279.9 6.2 284.8 5.9 289.6 4.1 292.7 3.9 296.1 4.5 298.3 6.2 300.0 6.4L300 30Z'/%3E%3C/svg%3E");
+  --fo-fibre-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='30' viewBox='0 0 170 30'%3E%3Cpath d='M0 30L0.0 12.6 2.0 12.2 4.4 12.0 6.6 10.2 10.6 11.6 13.7 6.7 19.8 9.0 23.6 7.2 28.6 9.7 31.0 6.7 34.3 10.7 40.2 10.3 44.5 6.4 50.5 7.2 53.1 10.3 56.0 6.7 58.1 6.6 64.2 8.2 69.1 5.6 71.9 8.9 74.1 8.6 76.8 6.7 83.3 6.5 89.6 8.6 91.8 10.1 96.4 12.1 102.3 13.9 106.1 17.1 108.2 15.9 112.1 12.0 115.6 11.0 118.1 18.9 123.7 12.9 126.8 14.2 129.9 15.5 133.5 14.7 138.5 10.0 141.7 9.4 144.5 15.8 149.2 6.4 153.0 14.4 156.6 11.3 159.2 11.0 164.3 10.5 169.5 14.5 170.0 12.6L170 30Z'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px;
+  padding-top: 30px;
+  color: var(--fo-ink);
+  background: transparent;
   font-family: Manrope, Inter, system-ui, sans-serif;
+}
+
+/* Pale fibres where the sheet tore, then the black sheet with a chalk grid. */
+.site-legal-footer::before,
+.site-legal-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-repeat: repeat-x, repeat-x, no-repeat;
+  mask-repeat: repeat-x, repeat-x, no-repeat;
+  -webkit-mask-size: 300px 30px, 170px 30px, 100% calc(100% - 29px);
+  mask-size: 300px 30px, 170px 30px, 100% calc(100% - 29px);
+}
+
+.site-legal-footer::before {
+  background: #e7dfd0;
+  -webkit-mask-image: var(--fo-fibre-a), var(--fo-fibre-b), linear-gradient(#000 0 0);
+  mask-image: var(--fo-fibre-a), var(--fo-fibre-b), linear-gradient(#000 0 0);
+  -webkit-mask-position: 0 0, 41px 0, 0 29px;
+  mask-position: 0 0, 41px 0, 0 29px;
+  filter: drop-shadow(0 -6px 10px rgba(40, 30, 20, .16));
+}
+
+.site-legal-footer::after {
+  top: 5px;
+  background:
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--fo-sheet);
+  -webkit-mask-image: var(--fo-tear-a), var(--fo-tear-b), linear-gradient(#000 0 0);
+  mask-image: var(--fo-tear-a), var(--fo-tear-b), linear-gradient(#000 0 0);
+  -webkit-mask-position: 0 0, 37px 0, 0 29px;
+  mask-position: 0 0, 37px 0, 0 29px;
 }
 
 .site-legal-footer a {
   color: inherit;
   text-decoration: none;
-}
-
-.site-legal-footer a:hover {
-  color: #ee5e66;
 }
 
 .site-legal-footer a:focus-visible {
@@ -35,18 +79,46 @@
   grid-template-columns: minmax(230px, 1fr) minmax(360px, 1.5fr) auto;
   gap: clamp(34px, 5vw, 86px);
   align-items: start;
-  padding-block: 54px 48px;
+  padding-block: 48px 38px;
 }
 
-.site-legal-footer__wordmark {
+/* Wordmark: the same red hand lettering as in the header, plus a pen star. */
+.site-legal-footer__identity {
+  position: relative;
+  width: max-content;
+}
+
+.site-legal-footer__identity::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -18px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='m31 6 7 17 19 1-14 13 4 20-17-10-17 9 4-19L4 23l19-1Z' fill='none' stroke='%23f3aa28' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  rotate: 12deg;
+  transition: rotate .4s ease;
+}
+
+.site-legal-footer__identity:hover::after {
+  rotate: 84deg;
+}
+
+.site-legal-footer .site-legal-footer__wordmark {
   display: inline-flex;
   align-items: baseline;
   width: max-content;
-  color: #ee5e66;
+  color: var(--fo-red);
   font: 800 34px/1 "Shantell Sans", Neucha, cursive;
   letter-spacing: -3px;
   transform: rotate(-2deg);
   text-shadow: 1px 1px 0 rgb(255 255 255 / 16%);
+  transition: rotate .25s ease;
+}
+
+.site-legal-footer__wordmark:hover {
+  rotate: 3deg;
 }
 
 .site-legal-footer__wordmark span {
@@ -61,36 +133,86 @@
 .site-legal-footer__nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px 36px;
+  gap: 16px 36px;
 }
 
 .site-legal-footer__nav a,
 .site-legal-footer__social a {
+  position: relative;
   width: max-content;
   max-width: 100%;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.055em;
-  line-height: 1.35;
+  font: 600 15px/1.25 Oswald, Impact, sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: rotate .2s ease;
+}
+
+/* A pen draws the underline when you point at a link, as in the header. */
+.site-legal-footer__nav a::after,
+.site-legal-footer__social a::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -9px;
+  height: 11px;
+  pointer-events: none;
+  background: var(--fo-ul) center / 100% 100% no-repeat;
+  transform: rotate(-2deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .32s cubic-bezier(.6, .1, .3, 1);
+}
+
+.site-legal-footer a:nth-child(4n+1) { --fo-ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7c14-4 30 3 46-1s34-3 50 1' fill='none' stroke='%23e5485c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.site-legal-footer a:nth-child(4n+2) { --fo-ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 5c10 5 22 4 32 0s20-4 30 0 22 4 34-1' fill='none' stroke='%2343b4c3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.site-legal-footer a:nth-child(4n+3) { --fo-ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c20-3 40-5 60-4 12 1 24 2 36 0' fill='none' stroke='%23f3aa28' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.site-legal-footer a:nth-child(4n+4) { --fo-ul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 6c6-4 10 4 16 0s10-4 16 0 10 4 16 0 10-4 16 0 10 4 16 0 10-4 16 0' fill='none' stroke='%237d9bf0' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+.site-legal-footer__nav a:hover,
+.site-legal-footer__social a:hover {
+  rotate: -2deg;
+}
+
+.site-legal-footer__nav a:hover::after,
+.site-legal-footer__nav a:focus-visible::after,
+.site-legal-footer__social a:hover::after,
+.site-legal-footer__social a:focus-visible::after {
+  clip-path: inset(0 0 0 0);
 }
 
 .site-legal-footer__social {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 16px;
   align-items: flex-end;
 }
 
+.site-legal-footer__social svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: 1px;
+}
+
+/* Small print sits under a light dashed pen line. */
 .site-legal-footer__bottom {
+  position: relative;
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  padding-block: 18px 22px;
-  color: rgb(251 240 223 / 48%);
-  border-top: 1px solid rgb(251 240 223 / 14%);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  padding-block: 18px 26px;
+  color: rgb(251 240 223 / 50%);
+  font: 400 16px/1.2 Neucha, "Shantell Sans", cursive;
+  letter-spacing: 0.04em;
+}
+
+.site-legal-footer__bottom::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M2 3c8-1 12 1 18 0M30 3c8 1 14-1 20 0M60 3c7-1 13 1 19 0M90 3c8 1 13-1 20 0' fill='none' stroke='%23fbf0df' stroke-width='1.3' stroke-linecap='round' opacity='.3'/%3E%3C/svg%3E") repeat-x left center / 120px 6px;
 }
 
 @media (max-width: 800px) {
@@ -101,8 +223,8 @@
 
   .site-legal-footer__inner {
     grid-template-columns: 1fr;
-    gap: 34px;
-    padding-block: 44px 38px;
+    gap: 30px;
+    padding-block: 40px 30px;
   }
 
   .site-legal-footer__social {
@@ -121,6 +243,14 @@
   .site-legal-footer__bottom {
     flex-direction: column;
     gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-legal-footer a,
+  .site-legal-footer a::after,
+  .site-legal-footer__identity::after {
+    transition: none !important;
   }
 }
 
