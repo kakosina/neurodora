@@ -1,5 +1,5 @@
-/* neurodora.com/future: counters, the 97-of-100 chart, the "10? 20? 100 years?"
-   question and the request demo. Pen charts are drawn by ui/sketch.js. */
+/* neurodora.com/future: counters, the 97-of-100 chart, the 2022-2036 timeline
+   and the request demo. Pen charts are drawn by ui/sketch.js. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -34,20 +34,33 @@
   document.querySelectorAll('[data-fu-people] .fu-p').forEach((p, i) => p.style.setProperty('--i', i));
   onView([...document.querySelectorAll('[data-fu-people]')], el => el.classList.add('is-on'));
 
-  /* "What happens in 10 years? 20? 100?" — once, then it stays on 100. */
-  const cycle = document.querySelector('[data-fu-cycle]');
-  if (cycle && !reduce) {
-    const words = cycle.dataset.fuCycle.split('|');
-    let i = 0;
-    const next = () => {
-      i++;
-      if (i >= words.length) return;
-      cycle.textContent = words[i];
-      cycle.classList.remove('is-flip'); void cycle.offsetWidth; cycle.classList.add('is-flip');
-      setTimeout(next, 1500);
-    };
-    setTimeout(next, 1800);
-  }
+  /* Timeline 2022 -> 2036: pressing a year opens its card under the line, pinned to that year. */
+  const years = [...document.querySelectorAll('[data-fu-year]')];
+  const scenes = [...document.querySelectorAll('[data-fu-scene]')];
+  const sceneBox = document.querySelector('.fu-scene');
+  const place = () => {
+    const btn = years.find(b => b.getAttribute('aria-pressed') === 'true');
+    const card = scenes.find(s => !s.hidden);
+    if (!btn || !card || !sceneBox) return;
+    const box = sceneBox.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - box.left, w = card.offsetWidth;
+    const left = Math.max(0, Math.min(cx - w * 0.35, box.width - w));
+    card.style.marginLeft = `${left}px`;
+    card.style.setProperty('--fu-pin', `${Math.max(22, Math.min(cx - left, w - 22))}px`);
+  };
+  years.forEach(btn => btn.addEventListener('click', () => {
+    years.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    scenes.forEach(s => {
+      const on = s.dataset.fuScene === btn.dataset.fuYear;
+      s.hidden = !on;
+      s.classList.remove('is-in');
+      if (on && !reduce) { void s.offsetWidth; s.classList.add('is-in'); }
+    });
+    place();
+  }));
+  place();
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
 
   /* Ask Neurodora for a song: one request she refuses, one she takes. */
   const demo = document.querySelector('[data-fu-demo]');

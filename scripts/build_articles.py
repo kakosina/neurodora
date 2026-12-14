@@ -371,7 +371,7 @@ def article_page(
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Neucha&amp;family=Oswald:wght@600;700&amp;family=Shantell+Sans:wght@700;800&amp;display=swap" />
     <link rel="stylesheet" href="../{series_css}?v=3" />
     <link rel="stylesheet" href="../article-shell.css?v=5" />
-    <link rel="stylesheet" href="/legal-footer.css?v=1" />
+    <link rel="stylesheet" href="/legal-footer.css?v=20261214-2" />
     <link rel="stylesheet" href="/ui/shape-icons.css?v=20261029" />
     <script type="application/ld+json">{json_ld}</script>
   </head>
@@ -451,7 +451,7 @@ def article_index(records: list[dict]) -> str:
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Neucha&amp;family=Oswald:wght@600;700&amp;family=Shantell+Sans:wght@700;800&amp;display=swap" />
     <link rel="stylesheet" href="library.css?v=4" />
-    <link rel="stylesheet" href="/legal-footer.css?v=1" />
+    <link rel="stylesheet" href="/legal-footer.css?v=20261214-2" />
     <link rel="stylesheet" href="/ui/shape-icons.css?v=20261029" />
   </head>
   <body>

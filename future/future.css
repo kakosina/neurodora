@@ -20,30 +20,59 @@
 .fu-ref a { color: var(--fu-red); text-decoration: none; padding: 0 1px; }
 .fu-ref a:hover { text-decoration: underline; }
 
-/* Buttons: torn paper, like the homepage. */
-.fu-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.fu-btn {
-  display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; color: var(--fu-ink); text-decoration: none;
-  font: 700 20px/1 var(--fu-num); text-transform: uppercase; background: #fffaf0; border: 2.5px solid var(--fu-ink);
-  border-radius: 10px 14px 9px 12px; box-shadow: 3px 4px 0 var(--fu-ink); rotate: -1deg; transition: translate .18s ease, box-shadow .18s ease;
-}
-.fu-btn:nth-child(2) { rotate: .8deg; }
-.fu-btn-red { color: #fff; background: var(--fu-red); }
-.fu-btn:hover { translate: 0 -4px; box-shadow: 4px 8px 0 var(--fu-ink); }
-.fu-btn:focus-visible, .fu-demo button:focus-visible, .fu-sources a:focus-visible { outline: 3px solid #3155b5; outline-offset: 4px; }
+.fu-demo button:focus-visible, .fu-sources a:focus-visible, .fu-year-btn:focus-visible { outline: 3px solid #3155b5; outline-offset: 4px; }
 
-/* Hero: big hand title, Neurodora breathing, a pen timeline to 2126. */
-.fu-page .fu-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 10px 30px; padding-top: clamp(36px, 6vw, 80px); }
+/* Hero: big hand title, the question and a pen timeline 2022 -> 2036.
+   Each year is a button; pressing it opens that year's card under the line. */
+.fu-page .fu-hero { padding-top: clamp(36px, 6vw, 80px); }
 .fu-hero h1 { font-size: clamp(66px, 11vw, 150px); }
-.fu-lead { max-width: 27em; margin: 22px 0 0; font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; }
+.fu-lead { max-width: 30em; margin: 22px 0 0; font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; }
 .fu-ask { margin: 16px 0 0; font: 400 clamp(30px, 3.6vw, 44px)/1.1 var(--fu-hand); }
-.fu-ask b { color: var(--fu-red); font-weight: 400; display: inline-block; min-width: 4.3ch; }
-.fu-ask b.is-flip { animation: fu-flip .42s ease; }
-@keyframes fu-flip { 0% { translate: 0 -.4em; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
-.fu-hero-art { margin: 0; justify-self: center; width: min(100%, 360px); }
-.fu-hero-art img { display: block; width: 100%; height: auto; animation: cozy-breathe 4.6s ease-in-out infinite; filter: drop-shadow(0 12px 16px rgba(32, 33, 32, .16)); }
-.fu-timeline { grid-column: 1 / -1; margin-top: 10px; }
-.fu-timeline svg { width: 100%; height: auto; overflow: visible; }
+.fu-ask b { color: var(--fu-red); font-weight: 400; }
+.fu-timeline { position: relative; max-width: 980px; margin-top: clamp(20px, 3vw, 36px); padding: 44px 0; }
+.fu-timeline svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fu-years { position: absolute; inset: 0; }
+.fu-year-btn {
+  position: absolute; top: 0; bottom: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 0 6px; color: var(--fu-ink); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.fu-year-btn b { font: 700 clamp(18px, 2.4vw, 30px)/1 var(--fu-num); padding: 6px 8px 4px; border: 2.5px solid transparent; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; transition: color .18s ease, border-color .18s ease, rotate .18s ease; }
+.fu-year-btn small { font: 400 clamp(17px, 1.9vw, 24px)/1 var(--fu-hand); white-space: nowrap; }
+/* The dot sits on the pen line, in the middle of the button. */
+.fu-year-btn::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; translate: -50% -50%;
+  background: var(--fu-ink); border: 2.5px solid var(--fu-ink); border-radius: 50%; transition: scale .18s ease, background .18s ease, border-color .18s ease;
+}
+.fu-year-guess::before { background: #fffaf0; border-color: var(--fu-red); }
+.fu-year-btn small.fu-q { color: var(--fu-red); font-size: clamp(30px, 3.4vw, 42px); line-height: .8; animation: fu-q 2.4s ease-in-out infinite; }
+.fu-year-btn:nth-child(4) .fu-q { animation-delay: .4s; }
+.fu-year-btn:nth-child(5) .fu-q { animation-delay: .8s; }
+@keyframes fu-q { 0%, 70%, 100% { rotate: 0deg; scale: 1; } 80% { rotate: -12deg; scale: 1.18; } 90% { rotate: 8deg; scale: 1.1; } }
+.fu-year-btn:hover b { rotate: -3deg; }
+.fu-year-btn:hover::before { scale: 1.25; }
+.fu-year-btn[aria-pressed="true"] b { color: var(--fu-red); border-color: var(--fu-red); rotate: -3deg; }
+.fu-year-btn[aria-pressed="true"]::before { background: var(--fu-red); border-color: var(--fu-red); scale: 1.4; }
+.fu-year-btn[aria-pressed="true"] .fu-q { animation: none; }
+
+/* The card for the chosen year: plain paper for facts, a yellow sticky note for our forecast.
+   future.js slides it under the chosen year and points its pin (--fu-pin) at the year. */
+.fu-scene { position: relative; max-width: 980px; margin-top: 18px; }
+.fu-scene-card {
+  position: relative; max-width: 640px; padding: 22px 26px 22px; background: #fffaf0; border: 2.5px solid var(--fu-ink);
+  border-radius: 12px 16px 10px 14px; box-shadow: 4px 6px 0 var(--fu-ink);
+}
+.fu-scene-card::before {
+  content: ''; position: absolute; top: -13px; left: calc(var(--fu-pin, 50%) - 11px); width: 20px; height: 20px; background: inherit;
+  border-left: 2.5px solid var(--fu-ink); border-top: 2.5px solid var(--fu-ink); rotate: 45deg; border-radius: 3px 0 0 0;
+}
+.fu-scene-guess { background: #fff1a6; rotate: -.6deg; }
+.fu-scene-card[hidden] { display: none; }
+.fu-scene-card.is-in { animation: fu-pop .34s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes fu-pop { 0% { opacity: 0; translate: 0 -10px; scale: .97; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+.fu-scene-tag { display: block; margin-bottom: 8px; font: 400 20px/1 var(--fu-hand); }
+.fu-scene-guess .fu-scene-tag { color: var(--fu-red); }
+.fu-scene-card p { margin: 0; }
+.fu-example { font-weight: 700; }
 
 /* Shared look of every pen drawing on this page. */
 .fu-ink svg, .fu-chart svg { color: var(--fu-ink); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
@@ -164,7 +193,7 @@
 .fu-node > span { display: block; padding: 10px 16px; font: 400 clamp(20px, 2.6vw, 30px)/1 var(--fu-hand); text-transform: uppercase; white-space: nowrap; background: #fffdf8; border: 2.5px solid var(--fu-ink); border-radius: 12px 16px 10px 14px; box-shadow: 3px 4px 0 var(--fu-ink); }
 .fu-node-fan { left: 10%; top: 28.4%; }
 .fu-node-nd { left: 47%; top: 28.4%; }
-.fu-node-nd > span { color: #fff; background: var(--fu-red); }
+.fu-node-nd > span { color: #fff; background: var(--fu-red); white-space: normal; text-align: center; width: 6em; line-height: 1.05; }
 .fu-node-fan2 { left: 86%; top: 28.4%; }
 .fu-node-fan2 > span { background: #fff1a6; }
 .fu-node-dora { left: 47%; top: 86%; }
@@ -177,10 +206,7 @@
 .fu-win-col p { margin: 8px 0 0; }
 .fu-fact { margin: 24px 0 0; font-size: 14px; opacity: .75; }
 
-/* Call to action and sources. */
-.fu-page .fu-cta { text-align: center; }
-.fu-cta h2 { margin: 0 auto; }
-.fu-cta .fu-actions { justify-content: center; }
+/* Sources. */
 .fu-sources h2 { font-size: clamp(28px, 3vw, 36px); }
 .fu-sources ol { margin: 16px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.5; }
 .fu-sources li { margin: 6px 0; scroll-margin-top: 110px; }
@@ -188,8 +214,7 @@
 .fu-sources a { color: var(--fu-ink); }
 
 @media (max-width: 900px) {
-  .fu-page .fu-hero, .fu-page .fu-dora { grid-template-columns: 1fr; }
-  .fu-hero-art { width: min(70%, 280px); grid-row: 1; }
+  .fu-page .fu-dora { grid-template-columns: 1fr; }
   .fu-grid, .fu-steps, .fu-proofs, .fu-win-cols { grid-template-columns: 1fr; }
   .fu-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fu-step { max-width: 520px; }
@@ -199,10 +224,12 @@
   .fu-card { padding: 20px 16px 16px; }
   .fu-notes { grid-template-columns: 1fr; gap: 22px; }
   .fu-note { min-height: 0; }
-  .fu-timeline { padding: 0 6px; }
-  .fu-timeline .fu-year { font-size: 40px; }
-  .fu-timeline .fu-cap { font-size: 30px; }
-  .fu-timeline .fu-q { font-size: 44px; }
+  .fu-timeline { padding: 38px 0; }
+  .fu-year-btn { padding: 0 2px; }
+  .fu-year-btn b { padding: 5px 4px 3px; font-size: 16px; }
+  .fu-year-btn small { font-size: 15px; }
+  .fu-year-btn:first-child small { translate: 18px 0; }
+  .fu-scene-card { padding: 18px 16px 16px; }
   /* The scheme becomes a column with hand-written arrows. */
   .fu-scheme { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 0; }
   .fu-scheme-ink { display: none; }
@@ -212,6 +239,6 @@
   .fu-answer p { padding-right: 0; padding-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fu-hero-art img, .fu-answer.is-in, .fu-answer.is-in .fu-stamp, .fu-ask b.is-flip { animation: none; }
+  .fu-answer.is-in, .fu-answer.is-in .fu-stamp, .fu-scene-card.is-in, .fu-year-btn small.fu-q { animation: none; }
   .fu-p { transition: none; }
 }
