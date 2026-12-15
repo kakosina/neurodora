@@ -136,7 +136,7 @@ Neurodora is intentionally static:
                  ▼           ▼           ▼
               landing     articles    Canvas game
 
-Pages are served as static files. The Atelier contact form separately calls a Cloudflare Worker for Turnstile verification and delivery to the owner in Telegram. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component boundaries, runtime behavior, content flow, and extension points.
+Pages are served as static files. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component boundaries, runtime behavior, content flow, and extension points.
 
 ## Development
 
@@ -211,11 +211,7 @@ Built and maintained by [@kakosina](https://github.com/kakosina). Project update
 
 ## Languages
 
-Russian stays at the existing URLs. English pages live under `/en/`, including `/en/atelier/`, all 31 articles, the game and the three lyric pages. English lyric pages label the translation and retain the unchanged Russian originals in a disclosure. Language links on the artist site keep the current page. The catalogue uses the language of its entry URL and has no language control inside the book.
-
-Both Atelier pages use the same compiled runtime and media, with the HTML language selecting labels and canvas text. The mobile book retains the original central scene and fills the surrounding paper fields with painted continuations of the same rooms. Side artwork is registered separately; it cannot replace the original centre or change its camera scale, objects or animation. English has its own vector hero lettering and small layout adjustments for longer copy. Language selection uses ordinary links; it does not add cookies or language storage.
-
-The book's inner page edges share one spine profile and consistent shading. During a turn, the image at the joint follows the moving sheet's inner edge, preventing the next pencil page from appearing as a bright gap before the sheet reaches it.
+Russian stays at the existing URLs. English pages live under `/en/`, including all 31 articles, the game and the three lyric pages. English lyric pages label the translation and retain the unchanged Russian originals in a disclosure. Language links on the artist site keep the current page. The catalogue uses the language of its entry URL and has no language control inside the book.
 
 ## Current site content
 
@@ -223,17 +219,13 @@ The original first screen retains its copy, character artwork and composition, a
 
 The music section shows only the five Neurodora songs. `music/tracks.json` records their checked YouTube links, thumbnails and durations. Reinterpretations, Shorts and unlisted entries are excluded from the site catalogue. Existing lyrics remain unchanged.
 
-Since 2026-12-09 Neurodora is presented as a separate brand: the main site does not link to the Atelier, Monogatari or other projects of the maintainer, and the sitemap leaves them out. The old YouTube channel @neurodora and its track videos are no longer linked. The YouTube buttons point to [@cute-rock](https://www.youtube.com/@cute-rock); track cards open the lyric pages where they exist and the channel otherwise. `music/tracks.json` keeps titles, durations, dates and local covers only.
+Since 2026-12-09 Neurodora is presented as a separate brand: the main site does not link to Monogatari or other projects of the maintainer, and the sitemap leaves them out. The old YouTube channel @neurodora and its track videos are no longer linked. The YouTube buttons point to [@cute-rock](https://www.youtube.com/@cute-rock); track cards open the lyric pages where they exist and the channel otherwise. `music/tracks.json` keeps titles, durations, dates and local covers only.
 
-Interface icons use local SVG paths, including game controls and Atelier links. Do not restore Unicode hearts, play symbols or stars as UI graphics: iOS can render them with its emoji font. Lucide provenance is in `ui/icons/refresh-sources.json` and the license beside it.
+Interface icons use local SVG paths, including game controls. Do not restore Unicode hearts, play symbols or stars as UI graphics: iOS can render them with its emoji font. Lucide provenance is in `ui/icons/refresh-sources.json` and the license beside it.
 
 Keep the original expressive section headings. Do not add explanatory labels, duplicate subtitles or scrolling text strips. The first screen is an explicit exception: its original text and labels are preserved at the owner's request. The imported article templates remove their old labels and ribbons and retain metadata for separately authored articles.
 
-Atelier's Projects menu keeps its green vertical bookmark and original paper cards. The bookmark extends to the full height of the revealed menu. The paper emerges smoothly to its right instead of pivoting like a door. Repeated taps reverse in place; keyboard focus, Escape, outside clicks, touch and reduced-motion preferences are supported. The implementation is in `ui/atelier-projects.js` and `.css`; the book's camera and performance geometry are unchanged.
-
 The shared social rows use the same links and order: YouTube, Telegram channel, private Neurodora chat. Russian labels are “YouTube”, “Телега”, “Личка”; English labels are “YouTube”, “Telegram”, “DM”.
 
+Margin drawings appear throughout Neurodora’s main sections, library, articles and lyric pages. They use native SVG paths and deterministic free-space placement, respond to nearby pointer/touch/focus, and avoid text and controls. Animation stops after settling and remains static with reduced motion. Monogatari and the game runtime retain their own visual systems.
 
-Margin drawings appear throughout Neurodora’s main sections, library, articles and lyric pages. They use native SVG paths and deterministic free-space placement, respond to nearby pointer/touch/focus, and avoid text and controls. Animation stops after settling and remains static with reduced motion. Atelier, Monogatari and the game runtime retain their own visual systems.
-
-The Atelier Projects menu now uses three compact rows: Monogatari, Neurodora and Gabriel Dropout (linking to https://kakosina.itch.io/). It hides when catalogue browsing begins, closes any expanded sheet and leaves keyboard navigation; returning to the cover restores it. The Gabriel thumbnail is the existing title-screen illustration from Gabriel Dropout: Heavenly Deadline.

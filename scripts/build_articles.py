@@ -516,7 +516,7 @@ def sitemap(records: list[dict]) -> str:
         for url, frequency, priority in urls
     )
     # Rebuilding imported articles must not drop independently published
-    # English pages, song pages, Atelier or other site projects.
+    # English pages, song pages or other site projects.
     current_sitemap = ROOT / "sitemap.xml"
     known_urls = {url for url, _, _ in urls}
     if current_sitemap.exists():
