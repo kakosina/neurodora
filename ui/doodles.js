@@ -1,7 +1,7 @@
 /* Native, deterministic margin drawings. No dependencies, network, or idle RAF. */
 (() => {
   'use strict';
-  if (window.NeurodoraDoodles || /\/(?:monogatari|game)(?:\/|$)/.test(location.pathname)) return;
+  if (window.NeurodoraDoodles || /\/(?:game)(?:\/|$)/.test(location.pathname)) return;
   const shapes = {
     star: '<path class="nd-bold" d="m31 6 7 17 19 1-14 13 4 20-17-10-17 9 4-19L4 23l19-1Z"/><path class="nd-faint" d="m29 14 5 12 12 2M46 6l3-4m9 14 4-1"/>',
     heart: '<path class="nd-bold" d="M31 52C18 43 4 31 8 19c4-11 18-12 24-1 9-12 23-7 24 3 1 12-15 25-25 31Z"/><path class="nd-faint" d="M17 18c3-4 8-3 10 1M16 43l12 11M47 7l3-4m7 7 5-1"/>',

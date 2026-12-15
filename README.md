@@ -219,7 +219,7 @@ The original first screen retains its copy, character artwork and composition, a
 
 The music section shows only the five Neurodora songs. `music/tracks.json` records their checked YouTube links, thumbnails and durations. Reinterpretations, Shorts and unlisted entries are excluded from the site catalogue. Existing lyrics remain unchanged.
 
-Since 2026-12-09 Neurodora is presented as a separate brand: the main site does not link to Monogatari or other projects of the maintainer, and the sitemap leaves them out. The old YouTube channel @neurodora and its track videos are no longer linked. The YouTube buttons point to [@cute-rock](https://www.youtube.com/@cute-rock); track cards open the lyric pages where they exist and the channel otherwise. `music/tracks.json` keeps titles, durations, dates and local covers only.
+Since 2026-12-09 Neurodora is presented as a separate brand: the main site does not link to other projects of the maintainer, and the sitemap leaves them out. The old YouTube channel @neurodora and its track videos are no longer linked. The YouTube buttons point to [@cute-rock](https://www.youtube.com/@cute-rock); track cards open the lyric pages where they exist and the channel otherwise. `music/tracks.json` keeps titles, durations, dates and local covers only.
 
 Interface icons use local SVG paths, including game controls. Do not restore Unicode hearts, play symbols or stars as UI graphics: iOS can render them with its emoji font. Lucide provenance is in `ui/icons/refresh-sources.json` and the license beside it.
 
@@ -227,5 +227,5 @@ Keep the original expressive section headings. Do not add explanatory labels, du
 
 The shared social rows use the same links and order: YouTube, Telegram channel, private Neurodora chat. Russian labels are “YouTube”, “Телега”, “Личка”; English labels are “YouTube”, “Telegram”, “DM”.
 
-Margin drawings appear throughout Neurodora’s main sections, library, articles and lyric pages. They use native SVG paths and deterministic free-space placement, respond to nearby pointer/touch/focus, and avoid text and controls. Animation stops after settling and remains static with reduced motion. Monogatari and the game runtime retain their own visual systems.
+Margin drawings appear throughout Neurodora’s main sections, library, articles and lyric pages. They use native SVG paths and deterministic free-space placement, respond to nearby pointer/touch/focus, and avoid text and controls. Animation stops after settling and remains static with reduced motion. The game runtime retains its own visual system.
 
