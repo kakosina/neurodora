@@ -1,5 +1,4 @@
-/* Header layout for the brand, navigation and Telegram link.
-   Moved here from the retired Atelier entry button stylesheet. */
+/* Header layout for the brand, navigation and Telegram link. */
 .site-header{grid-template-columns:260px minmax(0,1fr) auto}
 .baseline-header-links{display:flex;align-items:center;justify-content:flex-end;gap:14px}
 .baseline-header-links .header-telegram{flex:none}
